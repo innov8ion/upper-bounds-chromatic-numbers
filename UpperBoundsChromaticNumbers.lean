@@ -1,0 +1,11 @@
+module
+
+public import UpperBoundsChromaticNumbers.Defs
+public import UpperBoundsChromaticNumbers.Basic
+public import UpperBoundsChromaticNumbers.Lemmas.LatticeBasic
+public import UpperBoundsChromaticNumbers.Lemmas.Eisenstein
+public import UpperBoundsChromaticNumbers.Lemmas.ConcreteLattices
+public import UpperBoundsChromaticNumbers.Lemmas.ProductRule
+public import UpperBoundsChromaticNumbers.Lemmas.PolytopeClosure
+public import UpperBoundsChromaticNumbers.Lemmas.Cert.Dim4Cert
+public import UpperBoundsChromaticNumbers.Lemmas.Cert.Dim5Cert

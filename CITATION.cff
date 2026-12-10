@@ -1,16 +1,47 @@
 cff-version: 1.2.0
 message: "If you use this formalization, please cite it using the metadata below."
-title: "TEMPLATE: Formalization of <Paper Title> in Lean 4"
+title: "Lean 4 Formalization of Ivanov and Glushkova's Upper Bounds for the Chromatic Numbers of Euclidean Spaces"
 version: "1.0.0"
 license: "Apache-2.0"
-repository-code: "TEMPLATE: https://github.com/<owner>/<repo>"
+repository-code: "https://github.com/innov8ion/upper-bounds-chromatic-numbers"
 authors:
-  - family-names: "TEMPLATE: Last"
-    given-names: "TEMPLATE: First"
-    orcid: "TEMPLATE: https://orcid.org/0000-0000-0000-0000"
+  - family-names: "Goldstick"
+    given-names: "David I."
+    orcid: "https://orcid.org/0009-0000-3722-2887"
 references:
   - type: article
-    title: "TEMPLATE: Original Paper Title"
+    title: "New upper bounds for the chromatic numbers of Euclidean spaces"
+    authors:
+      - family-names: "Ivanov"
+        given-names: "Leonid L."
+      - family-names: "Glushkova"
+        given-names: "Nadezhda V."
     identifiers:
       - type: other
-        value: "TEMPLATE: arXiv:YYYY.NNNNNv1"
+        value: "arXiv:2609.20436v1"
+    url: "https://arxiv.org/abs/2609.20436v1"
+  - type: article
+    title: "Upper bounds on chromatic number of E^n in low dimensions"
+    authors:
+      - family-names: "Arman"
+        given-names: "Andrii"
+      - family-names: "Bondarenko"
+        given-names: "Andriy"
+      - family-names: "Prymak"
+        given-names: "Andriy"
+      - family-names: "Radchenko"
+        given-names: "Danylo"
+    journal: "Electronic Journal of Combinatorics"
+    year: 2024
+    identifiers:
+      - type: other
+        value: "arXiv:2112.13438"
+    url: "https://arxiv.org/abs/2112.13438"
+  - type: article
+    title: "The minimum values of positive quadratic forms in six, seven and eight variables"
+    authors:
+      - family-names: "Blichfeldt"
+        given-names: "Hans Frederik"
+    journal: "Mathematische Zeitschrift"
+    year: 1935
+    doi: "10.1007/BF01201341"

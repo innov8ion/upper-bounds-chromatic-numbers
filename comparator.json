@@ -1,7 +1,23 @@
 {
   "challenge_module": "Challenge",
   "solution_module": "Solution",
-  "theorem_names": ["PalomarTemplate.main_result"],
+  "theorem_names": [
+    "UpperBoundsChromaticNumbers.prop_width_criterion",
+    "UpperBoundsChromaticNumbers.lem_midpoint",
+    "UpperBoundsChromaticNumbers.thm_dim4_43",
+    "UpperBoundsChromaticNumbers.thm_dim5_132",
+    "UpperBoundsChromaticNumbers.prop_planar_lower",
+    "UpperBoundsChromaticNumbers.prop_eisenstein_upper",
+    "UpperBoundsChromaticNumbers.thm_eisenstein_identity",
+    "UpperBoundsChromaticNumbers.cor_exact_widths_D4_E6Dual_E8",
+    "UpperBoundsChromaticNumbers.prop_product_rule",
+    "UpperBoundsChromaticNumbers.thm_dim10_45619",
+    "UpperBoundsChromaticNumbers.cor_dim9_9604",
+    "UpperBoundsChromaticNumbers.lem_inradius",
+    "UpperBoundsChromaticNumbers.prop_shell_floor",
+    "UpperBoundsChromaticNumbers.lem_radial_witness",
+    "UpperBoundsChromaticNumbers.thm_e8_floor"
+  ],
   "definition_names": [],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
   "enable_nanoda": true
