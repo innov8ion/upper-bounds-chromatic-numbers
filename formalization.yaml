@@ -115,11 +115,11 @@ status:
 automation:
   methods:
     - method: "agent"
-      models: ["Gemini 4 Neon (High)"]
+      models: ["Gemini 4 Neon (High)", "Claude Opus 5.5 (High)"]
       framework: "Antigravity"
       tool_setup: "Antigravity agent harness with Lean 4 (v4.35.0-rc2), Mathlib, and independent Python exact-fraction certificate generators in tools/"
       cost:
-        wall_time: "in progress"
+        wall_time: "~6 hours"
         spend_usd: "subscription-based"
         hardware: "local machine (Apple Silicon macOS)"
       prompting_notes: "6-stage Palomar formalization workflow with Stage 2 feasibility benchmark and independent statement audit"
@@ -142,7 +142,7 @@ fidelity:
     with 1 < coloringWidth E8Lattice Γ and index 2401), while cor_exact_widths_D4_E6Dual_E8
     explicitly constructs the witness (3 + ω) E₈ with width √(7/6) > 1 and index 2401.
     3. In Theorems 3.1 and 3.2 (thm_dim4_43 and thm_dim5_132), the theorem signatures state only
-    that a witnessing full-rank lattice pair (Λ, Γ) exists; the planned proof uses the exact
+    that a witnessing full-rank lattice pair (Λ, Γ) exists; the proof uses the exact
     lattices and parameters of Sections 3.1 and 3.2 via a 1-skeleton normal-cone closure
     certificate and supporting-vector Cauchy–Schwarz bounds rather than Voronoi relevant-vector
     completeness and KKT equality. The exact f-vectors, exact R² and D_min² equalities, Hermitian

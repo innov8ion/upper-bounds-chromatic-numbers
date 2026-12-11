@@ -1,82 +1,125 @@
-# palomar-agent-template
+# New Upper Bounds for the Chromatic Numbers of Euclidean Spaces (Lean 4)
 
-A harness-agnostic (**Claude Code**, **Codex**, **Antigravity**, **Grok Build**, **GitHub Copilot**, or another) GitHub Template Repository for formalizing mathematical and ML/AI theorems from arXiv in **Lean 4**, verifying them for the **[Palomar Registry](https://palomar-registry.org/)**, and archiving releases on **Zenodo** (with DOI and ORCID citation metadata).
+A Lean 4 / Mathlib formalization of **Leonid L. Ivanov** and **Nadezhda V. Glushkova**,
+*New upper bounds for the chromatic numbers of Euclidean spaces*,
+[arXiv:2609.20436v1](https://arxiv.org/abs/2609.20436v1) (`math.CO`).
 
-Built directly on upstream [`PalomarRegistry/PalomarTemplate`](https://github.com/PalomarRegistry/PalomarTemplate) with vendored verification scripts, cross-harness orchestration adapters (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.agents/skills/`, `.claude/`), macOS-compatible local checks, and release tooling.
+## What the Paper Proves
 
-## Prerequisites
+Ivanov and Glushkova establish new upper bounds on the chromatic numbers $\chi(\mathbb{R}^n)$ and
+forbidden-interval chromatic numbers $\chi(\mathbb{R}^n, [1, \ell])$ of Euclidean spaces via
+periodic Voronoi-cell lattice colorings $(\Lambda, \Gamma)$:
 
-Before running the local checks and release tooling, make sure you have:
+1. **Lattice-coloring width framework (Section 2):** A lattice pair $\Gamma \le \Lambda \subset \mathbb{R}^n$
+   with width $d(\Lambda, \Gamma) = D(\Gamma) / \operatorname{diam}(V_0(\Lambda)) > 1$ yields
+   $\chi(\mathbb{R}^n, [1, \ell]) \le [\Lambda : \Gamma]$ for every $1 \le \ell < d(\Lambda, \Gamma)$,
+   and the cell-separation distance satisfies $D(v) = 2\operatorname{dist}(v/2, V_0)$.
+2. **Explicit rational-certificate bounds in $\mathbb{R}^4$ and $\mathbb{R}^5$ (Sections 3.1–3.2):**
+   Full-rank lattice pairs $(\Lambda, \Gamma)$ of index $43$ (width $> 1.00411$) in $\mathbb{R}^4$ and
+   index $132$ (width $> 101/100$) in $\mathbb{R}^5$, proving $\chi(\mathbb{R}^4, [1, \ell]) \le 43$
+   for $1 \le \ell \le 1.00411$ and $\chi(\mathbb{R}^5, [1, \ell]) \le 132$ for $1 \le \ell \le 101/100$,
+   and exhibiting counterexamples to the lattice-coloring optimality conjectures of Arman, Bondarenko,
+   Prymak, and Radchenko (`arXiv:2112.13438`) in dimensions $4$ and $5$.
+3. **Eisenstein lattices and the orthogonal product rule (Section 4):** For any full-rank lattice
+   $\Lambda$ equipped with an orthogonal order-$3$ isometry $\omega$ ($\omega^2 + \omega + I = 0$)
+   preserving $\Lambda$, the exact Eisenstein identity $D(\alpha\Lambda) = 2\lambda_1(\Lambda)\operatorname{dist}(\alpha/2, H_1)$
+   and index formula $[\Lambda : \alpha\Lambda] = |\alpha|^n$ hold. Combining this with $\rho = \sqrt{2}$
+   for $D_4$, $E_6^*$, and $E_8$ yields exact widths $\sqrt{7/6}$ and colorings of indices $49$, $343$,
+   and $2401$. An orthogonal direct-sum product rule then gives
+   $\chi(\mathbb{R}^{10}, [1, \ell]) \le 45619$ for $1 \le \ell < \sqrt{217/214}$ (via $E_8 \oplus A_2$,
+   breaking $3^{10}$ in $\mathbb{R}^{10}$) and $\chi(\mathbb{R}^9, [1, \ell]) \le 9604$ for
+   $1 \le \ell < \sqrt{63/61}$ (via $E_8 \oplus \mathbb{Z}$).
+4. **Shell-exclusion index floors and optimality on $E_8$ (Section 5):** An inradius upper bound
+   $D(v) \le \|v\| - \lambda_1(\Lambda)$, a Hermite-constant shell floor for $[\Lambda : \Gamma]$,
+   a radial Voronoi witness lemma, and the optimality theorem $[\,E_8 : \Gamma\,] \ge 2401$ for every
+   proper lattice coloring sublattice $\Gamma \le E_8$ (attained by $(3+\omega)E_8$), conditional on
+   Blichfeldt's Hermite-constant bound $\gamma_8 \le 2$.
 
-- **`elan`** (Lean 4 toolchain manager; installs the pinned Lean toolchain automatically)
-- **Ruby** 2.6 or later (the one that comes with macOS is enough; Bundler only if running the local license check)
-- **Python 3.9+** (`str.removeprefix`, `Path.is_relative_to`, PEP 585 type hints)
-- **GitHub CLI (`gh`)** signed in with `admin:repo_hook` (for Zenodo webhook verification in `release.sh`) and `gist` (if using the `palomar-submit.sh` fallback)
-- **`curl` 7.76+** (`--fail-with-body` support)
-- **`bubblewrap`** on Linux (required by `lake comparator`; macOS uses `scripts/kernels-local.sh`)
+## Formalized Statements
 
-## Quickstart (creating a new formalization)
+The formal specification lives in [`Challenge.lean`](Challenge.lean) (15 compared theorems, listed
+in [`comparator.json`](comparator.json)), built over the shared definitions in
+[`UpperBoundsChromaticNumbers/Defs.lean`](UpperBoundsChromaticNumbers/Defs.lean):
 
-Most people point an agent at this repository and let it follow `AGENTS.md` and `docs/PROTOCOL.md`. These are the same steps by hand.
+| Paper result | Lean declaration (`UpperBoundsChromaticNumbers.*`) | Status |
+|---|---|---|
+| Proposition 2.1 | `prop_width_criterion` | Proved |
+| Lemma 2.2 | `lem_midpoint` | Proved |
+| Theorem 3.1 ($\mathbb{R}^4$, index 43) | `thm_dim4_43` | Proved |
+| Theorem 3.2 ($\mathbb{R}^5$, index 132) | `thm_dim5_132` | Proved |
+| Proposition 4.1 | `prop_planar_lower` | Proved |
+| Proposition 4.3 (and Lemma 4.2) | `prop_eisenstein_upper` | Proved |
+| Theorem 4.4 & index formula | `thm_eisenstein_identity` | Proved |
+| Corollary 4.5 ($D_4, E_6^*, E_8$) | `cor_exact_widths_D4_E6Dual_E8` | Proved |
+| Proposition 4.6 | `prop_product_rule` | Proved |
+| Theorem 4.7 ($\mathbb{R}^{10}$, 45619) | `thm_dim10_45619` | Proved |
+| Corollary 4.8 ($\mathbb{R}^9$, 9604) | `cor_dim9_9604` | Proved |
+| Lemma 5.1 | `lem_inradius` | Proved |
+| Proposition 5.2 | `prop_shell_floor` | Conditional (explicit `hHermite`) |
+| Lemma 5.3 | `lem_radial_witness` | Proved |
+| Theorem 5.4 ($E_8$ floor $\ge 2401$) | `thm_e8_floor` | Conditional (explicit Blichfeldt `hBlichfeldt`: $\gamma_8 \le 2$) |
 
-1. Create a new public GitHub repository from this template, clone it, and install the local pre-commit guard:
-   ```bash
-   ./scripts/install-git-hooks.sh
-   ```
-2. Check for prior formalizations before anything else:
-   ```bash
-   python3 scripts/check-prior-work.py 2601.12345v1 "paper title keywords"
-   ```
-   and run the GitHub and `formal-conjectures` searches it prints.
-3. Decide what to formalize (Human Gate 1). List what the proof rests on: computation, results cited from other work, and theory Mathlib lacks. A proof that rests on a large computation gets a time-boxed feasibility test before the statement is written (`docs/PROTOCOL.md`, Stages 1 and 2).
-4. Rename the placeholder library, fetch the prebuilt Mathlib cache, and fetch the pinned arXiv version's LaTeX source into `.arxiv/` (gitignored):
-   ```bash
-   ./scripts/init.sh MyTheoremName
-   lake exe cache get
-   python3 scripts/fetch-arxiv.py 2601.12345v1
-   ```
-   *(Once `init.sh` removes `PalomarTemplate.lean`, CI switches from template mode to derived-repository mode. The metadata job stays red until every `TEMPLATE:` placeholder in `formalization.yaml`, `.zenodo.json` and `CITATION.cff` is replaced and `.audit-pin` is recorded in step 5.)*
-5. Write the statement and its metadata: `Challenge.lean`, `MyTheoremName/Defs.lean` (every definition the Challenge restates, in the same order), a non-vacuity theorem in `MyTheoremName/Basic.lean`, `comparator.json`, `formalization.yaml`, `CITATION.cff` and `.zenodo.json`. Then have the statement audited independently: a fresh context, read-only, on a different model from the one that wrote it. A different model family is an optional further check. Record the audit pin:
-   ```bash
-   python3 scripts/check-audit-pin.py --record --auditor "<the model or person that audited>" --drafter "<the model or person that wrote the statement>"
-   ```
-6. Prove the theorem across `MyTheoremName/Basic.lean`, `MyTheoremName/Lemmas/*.lean` and `Solution.lean`. A lemma is done when `./scripts/check-lemma.sh <Module> <Decl...>` passes for it, and `python3 scripts/check-frozen.py <freeze-commit>` shows that no statement fixed at the freeze has changed. Scripts that generate data a proof relies on go in `tools/`.
-7. Replace this README with one for your formalization (CI rejects the template's), then run the full local verification suite before pushing:
-   ```bash
-   python3 scripts/check-lean-sources.py
-   ruby scripts/validate-formalization.rb
-   python3 scripts/validate-zenodo.py
-   python3 scripts/check-audit-pin.py --require
-   python3 scripts/lint-claims.py
-   ./scripts/bump-palomar-submission.sh --check
-   ./scripts/check-toolchain-sync.sh
-   ./scripts/check-lemma.sh Solution
-   ./scripts/check-lemma.sh MyTheoremName.Basic <the non-vacuity theorem>
-   ./scripts/check-statements.sh
-   ./scripts/kernels-local.sh
-   ```
-8. Push commit `A` to `main`, wait for green `CI`, and dispatch **Palomar Preflight** (`palomar-preflight.yml`) on exact commit `A`.
-9. Submit commit `A` at **https://submit.palomar-registry.org/** via browser sign-in (primary route). Monitor status with `python3 scripts/palomar-monitor.py --review`.
-10. After Palomar registers commit `A`, enable the repo in Zenodo and run:
-    ```bash
-    ./scripts/release.sh <owner>/<repo> v1.0.0 <40-char-commit-A>
-    ```
-    The script ends by saying what is left, which `python3 scripts/after-release.py --palomar-id <the ID>` looks up again at any time. After a first release that is: the Palomar entry in the Zenodo record's metadata (no new version); the all-versions DOI in ORCID; and one untagged commit on `main` with the Palomar + Zenodo links in `README.md`, the all-versions DOI in `CITATION.cff` as a top-level `doi:` line, and the Palomar entry in `.zenodo.json` (`--write` adds the last two). After a later release usually nothing is left, as long as the README names no version. Telling the paper's author is optional: `scripts/draft-author-email.py` writes a draft for you to send yourself. The agent then closes the run: it says what now exists and offers a debrief.
+Non-vacuity of the hypotheses of the conditional and parameterized theorems is proved in
+[`UpperBoundsChromaticNumbers/Basic.lean`](UpperBoundsChromaticNumbers/Basic.lean)
+(`main_result_hypotheses_satisfiable`).
 
-## After a run: ask for a debrief
+## Proof Architecture
 
-One debrief from an agent that has done the work finds problems that no review of the text does. When a run ends, finished or stopped early, the agent offers one, and asks you three questions of your own first; the questions are in `docs/PROTOCOL.md` (When the Run Ends). It sends nothing: the text is yours to pass on. If you maintain or use this template, send what it says to the template's maintainers.
+- [`UpperBoundsChromaticNumbers/Defs.lean`](UpperBoundsChromaticNumbers/Defs.lean) — All 22 custom definitions matching `Challenge.lean` in identical declaration order.
+- [`UpperBoundsChromaticNumbers/Lemmas/LatticeBasic.lean`](UpperBoundsChromaticNumbers/Lemmas/LatticeBasic.lean) — Full-rank lattice properties, Voronoi cell compactness and nearest-point existence, sublattice covolume/index identity, Proposition 2.1, Lemma 2.2, Lemma 5.1, Proposition 5.2, and Lemma 5.3.
+- [`UpperBoundsChromaticNumbers/Lemmas/Eisenstein.lean`](UpperBoundsChromaticNumbers/Lemmas/Eisenstein.lean) — Hexagonal Voronoi cell geometry (`hexCell`, `hexDist`), Proposition 4.1, Lemma 4.2, Proposition 4.3, index formula $[\Lambda : \alpha\Lambda] = |\alpha|^n$, and Theorem 4.4.
+- [`UpperBoundsChromaticNumbers/Lemmas/ConcreteLattices.lean`](UpperBoundsChromaticNumbers/Lemmas/ConcreteLattices.lean) — Explicit Eisenstein isometries and direct Lean proofs of $\rho = \sqrt{2}$ for $D_4$, $E_6^*$, and $E_8$, proving Corollary 4.5, Theorem 5.4, and `main_result_hypotheses_satisfiable`.
+- [`UpperBoundsChromaticNumbers/Lemmas/ProductRule.lean`](UpperBoundsChromaticNumbers/Lemmas/ProductRule.lean) — Orthogonal block direct-sum Voronoi geometry and Proposition 4.6, plus $A_2$ and $\mathbb{Z}$ factor proofs for Theorem 4.7 ($\mathbb{R}^{10}$) and Corollary 4.8 ($\mathbb{R}^9$).
+- [`UpperBoundsChromaticNumbers/Lemmas/PolytopeClosure.lean`](UpperBoundsChromaticNumbers/Lemmas/PolytopeClosure.lean) — General soundness proofs for the computational certificates: explicit integer Cholesky Gram embedding, Hahn–Banach 1-skeleton normal-cone closure for covering radii, Fincke–Pohst integer-Cholesky window completeness, supporting-vector Cauchy–Schwarz lower bounds on `cellDist`, and balanced-tree kernel checkers (`CertTree`, `FPTree`).
+- [`UpperBoundsChromaticNumbers/Lemmas/Cert/Dim4Cert.lean`](UpperBoundsChromaticNumbers/Lemmas/Cert/Dim4Cert.lean) and [`UpperBoundsChromaticNumbers/Lemmas/Cert/Dim5Cert.lean`](UpperBoundsChromaticNumbers/Lemmas/Cert/Dim5Cert.lean) — Generated kernel-checked certificates (`decide +kernel`, with tamper-test theorems for every checker) proving Theorems 3.1 and 3.2.
+- [`tools/gen_certificates.py`](tools/gen_certificates.py) — Standalone standard-library Python exact-fraction generator deriving all Voronoi facets, antipodal 1-skeleton trees, LLL-reduced sublattice bases, Fincke–Pohst trees, and supporting-vector certificates directly from the paper's rational Gram matrices and sublattices.
+- [`Solution.lean`](Solution.lean) — Wires all 15 `Challenge` theorems to their proofs.
 
-## Keeping the guidance current
+## What Is Not Formalized
 
-The rules in `AGENTS.md` and `docs/PROTOCOL.md` improve after a repository is created. `./scripts/update-guidance.sh` refreshes them from the template's latest version tag. It changes guidance files only, never scripts or workflows, so a repository's scripts stay as they were when it was created, and it says which of the template's scripts are missing there or differ; commits them on their own, and stops for your approval when an update changes the invariants, how updates are run, the submission and release rules, or the statement auditor's instructions, or when it would overwrite guidance you edited or bring back guidance you deleted. `.template-version` records which version a repository has, and `CHANGELOG.md` says what changed.
+The complete result-by-result inventory is recorded in `alignment.statements` in
+[`formalization.yaml`](formalization.yaml). The omitted items are:
 
-## Documentation
+- **Theorems 3.3 and 3.4** ($\chi(\mathbb{R}^7, [1, 103/100]) \le 1029$ and $\chi(\mathbb{R}^9) \le 7203$),
+  the Section 3.3 general lamination prose bounds, and the 64-piece 6D refinement bound
+  (omitted for size: the 7D and 9D Voronoi cells have $30{,}368$ and $1{,}654{,}230$ vertices).
+- **Proposition 2.3** as a standalone meta-protocol statement (Theorems 3.1 and 3.2 are proved via a
+  self-contained 1-skeleton normal-cone closure and supporting-vector soundness theorem in Lean).
+- **Section 3.1–3.2 auxiliary remarks** (Hermitian form formula (4), exact $R^2$/$D_{\min}^2$
+  equalities, second supporting-direction bound, $f$-vectors, Smith form, and the scan over
+  $81{,}400$ index-$43$ sublattices).
+- **Leech lattice $\Lambda_{24}$ and Coxeter–Todd lattice $K_{12}$ cases** of Corollary 4.5,
+  Theorem 4.7 ($\mathbb{R}^{26}$), Corollary 4.8 ($\mathbb{R}^{25}$), and the Section 5 remarks
+  on $\mathrm{bcc}$, $E_6^*$, and $\Lambda_{24}$ index floors.
+- **Minor prose remarks** in Sections 4 and 5 (necessity/sufficiency of $\rho \le \sqrt{7/3}$,
+  the 3-color block failure $6/7 + 1/4 > 1$, and admissibility of $s^* = (\operatorname{diam} V_0 + \lambda_1)^2$).
 
-- [`AGENTS.md`](AGENTS.md) — The rules every agent follows, in any harness.
-- [`docs/PROTOCOL.md`](docs/PROTOCOL.md) — The six-stage runbook, from choosing a paper to the release.
-- [`docs/COMPUTATIONAL-PROOFS.md`](docs/COMPUTATIONAL-PROOFS.md) — For proofs that rest on a large computation.
-- [`.claude/rules/lean.md`](.claude/rules/lean.md) and [`.claude/agents/`](.claude/agents/) — Lean rules and role briefs for helper agents.
-- [`.agents/skills/arxiv-to-palomar/SKILL.md`](.agents/skills/arxiv-to-palomar/SKILL.md) — The workflow as an agent skill.
-- [`CHANGELOG.md`](CHANGELOG.md) — What changed in each template version.
-- [Palomar Submission Policy](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md) — Binding rules for Palomar Registry submissions.
+## How to Verify
+
+Requires `elan` (which installs the pinned Lean toolchain in `lean-toolchain`), Python 3.9+, and
+Ruby 2.6+.
+
+```bash
+lake exe cache get
+python3 tools/gen_certificates.py --check
+python3 scripts/check-lean-sources.py
+ruby scripts/validate-formalization.rb
+python3 scripts/validate-zenodo.py
+python3 scripts/check-audit-pin.py --require
+python3 scripts/check-alignment.py
+python3 scripts/lint-claims.py
+./scripts/bump-palomar-submission.sh --check
+./scripts/check-toolchain-sync.sh
+./scripts/check-lemma.sh Solution
+./scripts/check-lemma.sh UpperBoundsChromaticNumbers.Basic UpperBoundsChromaticNumbers.main_result_hypotheses_satisfiable
+./scripts/check-statements.sh
+./scripts/kernels-local.sh
+```
+
+## Credit & License
+
+- **Mathematical results:** Leonid L. Ivanov and Nadezhda V. Glushkova,
+  *New upper bounds for the chromatic numbers of Euclidean spaces*,
+  [arXiv:2609.20436v1](https://arxiv.org/abs/2609.20436v1).
+- **Formalization:** David I. Goldstick (`ORCID: 0009-0000-3722-2887`), licensed under
+  [Apache-2.0](LICENSE).
