@@ -70,15 +70,17 @@ namespace UpperBoundsChromaticNumbers
 
 @[expose] def D4Lattice : AddSubgroup (EuclideanSpace ℝ (Fin 4)) where
   carrier := {x | (∀ i, ∃ k : ℤ, x i = k) ∧ ∃ m : ℤ, ∑ i, x i = 2 * m}
-  zero_mem' := ⟨fun _ => ⟨0, by simp⟩, ⟨0, by simp⟩⟩
+  zero_mem' := ⟨fun i => ⟨0, by simp⟩, ⟨0, by simp⟩⟩
   add_mem' := by
     rintro x y ⟨hx, mx, hmx⟩ ⟨hy, my, hmy⟩
-    exact ⟨fun i => let ⟨a, ha⟩ := hx i; let ⟨b, hb⟩ := hy i; ⟨a + b, by simp [ha, hb]⟩,
-      ⟨mx + my, by simp only [PiLp.add_apply, Finset.sum_add_distrib, hmx, hmy, Int.cast_add]; ring⟩⟩
+    refine ⟨fun i => ?_, ⟨mx + my, by simp only [PiLp.add_apply, Finset.sum_add_distrib, hmx, hmy, Int.cast_add]; ring⟩⟩
+    obtain ⟨a, ha⟩ := hx i; obtain ⟨b, hb⟩ := hy i
+    exact ⟨a + b, by simp [ha, hb]⟩
   neg_mem' := by
     rintro x ⟨hx, mx, hmx⟩
-    exact ⟨fun i => let ⟨a, ha⟩ := hx i; ⟨-a, by simp [ha]⟩,
-      ⟨-mx, by simp only [PiLp.neg_apply, Finset.sum_neg_distrib, hmx, Int.cast_neg]; ring⟩⟩
+    refine ⟨fun i => ?_, ⟨-mx, by simp only [PiLp.neg_apply, Finset.sum_neg_distrib, hmx, Int.cast_neg]; ring⟩⟩
+    obtain ⟨a, ha⟩ := hx i
+    exact ⟨-a, by simp [ha]⟩
 
 @[expose] def E6DualLattice : AddSubgroup (EuclideanSpace ℝ (Fin 6)) where
   carrier := {x | ∃ a0 b0 a1 b1 a2 b2 : ℤ,
@@ -104,21 +106,21 @@ namespace UpperBoundsChromaticNumbers
 @[expose] def E8Lattice : AddSubgroup (EuclideanSpace ℝ (Fin 8)) where
   carrier := {x | ((∀ i, ∃ k : ℤ, x i = k) ∨ (∀ i, ∃ k : ℤ, x i = (k : ℝ) + 1 / 2)) ∧
     ∃ m : ℤ, ∑ i, x i = 2 * m}
-  zero_mem' := ⟨Or.inl (fun _ => ⟨0, by simp⟩), ⟨0, by simp⟩⟩
+  zero_mem' := ⟨Or.inl (fun i => ⟨0, by simp⟩), ⟨0, by simp⟩⟩
   add_mem' := by
     rintro x y ⟨hx, mx, hmx⟩ ⟨hy, my, hmy⟩
     refine ⟨?_, ⟨mx + my, by simp only [PiLp.add_apply, Finset.sum_add_distrib, hmx, hmy, Int.cast_add]; ring⟩⟩
     rcases hx with hx | hx <;> rcases hy with hy | hy
-    · exact Or.inl fun i => let ⟨a, ha⟩ := hx i; let ⟨b, hb⟩ := hy i; ⟨a + b, by simp [ha, hb]⟩
-    · exact Or.inr fun i => let ⟨a, ha⟩ := hx i; let ⟨b, hb⟩ := hy i; ⟨a + b, by simp [ha, hb]; ring⟩
-    · exact Or.inr fun i => let ⟨a, ha⟩ := hx i; let ⟨b, hb⟩ := hy i; ⟨a + b, by simp [ha, hb]; ring⟩
-    · exact Or.inl fun i => let ⟨a, ha⟩ := hx i; let ⟨b, hb⟩ := hy i; ⟨a + b + 1, by simp [ha, hb]; ring⟩
+    · refine Or.inl fun i => ?_; obtain ⟨a, ha⟩ := hx i; obtain ⟨b, hb⟩ := hy i; exact ⟨a + b, by simp [ha, hb]⟩
+    · refine Or.inr fun i => ?_; obtain ⟨a, ha⟩ := hx i; obtain ⟨b, hb⟩ := hy i; exact ⟨a + b, by simp [ha, hb]; ring⟩
+    · refine Or.inr fun i => ?_; obtain ⟨a, ha⟩ := hx i; obtain ⟨b, hb⟩ := hy i; exact ⟨a + b, by simp [ha, hb]; ring⟩
+    · refine Or.inl fun i => ?_; obtain ⟨a, ha⟩ := hx i; obtain ⟨b, hb⟩ := hy i; exact ⟨a + b + 1, by simp [ha, hb]; ring⟩
   neg_mem' := by
     rintro x ⟨hx, mx, hmx⟩
     refine ⟨?_, ⟨-mx, by simp only [PiLp.neg_apply, Finset.sum_neg_distrib, hmx, Int.cast_neg]; ring⟩⟩
     rcases hx with hx | hx
-    · exact Or.inl fun i => let ⟨a, ha⟩ := hx i; ⟨-a, by simp [ha]⟩
-    · exact Or.inr fun i => let ⟨a, ha⟩ := hx i; ⟨-a - 1, by simp [ha]; ring⟩
+    · refine Or.inl fun i => ?_; obtain ⟨a, ha⟩ := hx i; exact ⟨-a, by simp [ha]⟩
+    · refine Or.inr fun i => ?_; obtain ⟨a, ha⟩ := hx i; exact ⟨-a - 1, by simp [ha]; ring⟩
 
 @[expose] def blockProj {s : ℕ} (ns : Fin s → ℕ) (i : Fin s)
     (x : EuclideanSpace ℝ (Fin (∑ j, ns j))) : EuclideanSpace ℝ (Fin (ns i)) :=

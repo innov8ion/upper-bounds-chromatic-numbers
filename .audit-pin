@@ -1,8 +1,8 @@
 {
-  "challenge_sha256": "6067f7552cad79d3a41454012d7839f33200219a000717c4fa118e5afff3d047",
+  "challenge_sha256": "879dfc70c051f5644f7fc0a84429c13f996ac5b691900499999021f3fbc5baea",
   "comparator_sha256": "204a10a345b2f6bebb257e565f55540693660b84edcda3a16fded6cc13f3e13c",
   "auditor": "Claude Fable 5.2",
   "drafter": "Gemini 4 Neon (High)",
   "same_model_audit": false,
-  "recorded_utc": "2026-12-10T19:07:39Z"
+  "recorded_utc": "2026-12-11T15:22:13Z"
 }

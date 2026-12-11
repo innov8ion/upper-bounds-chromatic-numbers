@@ -187,12 +187,15 @@ review:
     Statement drafted by Gemini 4 Neon (High) in Antigravity. First audited in a fresh read-only
     Antigravity pro context (model not reported, treated as a same-model audit; round 1 FAIL on two
     metadata/inventory issues, round 2 PASS). Subsequently audited by Claude Fable 5.2
-    (claude-fable-5-2), a different model family: round 1 returned FAIL on two metadata issues
-    (B1: refutation of the ABPR lattice-coloring conjecture claimed in metadata without exposing
-    the lattice pair in thm_dim4_43 and thm_dim5_132; B2: one-run kernel memory figures in
-    metadata), with no Lean statement found false, vacuous, or weaker than the paper; both issues
-    were fixed and round 2 returned PASS by Claude Fable 5.2, a different model family, with no
-    blocking issues. Not human peer review.
+    (claude-fable-5-2), a different model family from the model that drafted the statements: round 1
+    returned FAIL on two metadata issues (B1: refutation of the ABPR lattice-coloring conjecture
+    claimed in metadata without exposing the lattice pair in thm_dim4_43 and thm_dim5_132; B2:
+    one-run kernel memory figures in metadata), with no Lean statement found false, vacuous, or
+    weaker than the paper; both issues were fixed and round 2 returned PASS with no blocking issues.
+    After rewriting the proof fields of D4Lattice and E8Lattice identically in Challenge.lean and
+    UpperBoundsChromaticNumbers/Defs.lean to eliminate module-private matchers, round 3 returned
+    PASS by Claude Fable 5.2, a different model family from the model that drafted the statements,
+    with no blocking issues. Not human peer review.
 
 alignment:
   namespace: "UpperBoundsChromaticNumbers"
