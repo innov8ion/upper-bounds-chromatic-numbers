@@ -93,21 +93,25 @@ status:
     1 ≤ ℓ < √(217/214)), Corollary 4.8 for ℝ⁹ (cor_dim9_9604: χ(ℝ⁹, [1, ℓ]) ≤ 9604 for
     1 ≤ ℓ < √(63/61)), Lemma 5.1 (lem_inradius), Proposition 5.2 (prop_shell_floor, conditional on
     an explicit Hermite inequality hypothesis hHermite for Γ rather than defining γₙ and proving
-    Hermite's theorem), Lemma 5.3 (lem_radial_witness), and Theorem 5.4 (thm_e8_floor:
+    Hermite's theorem), Lemma 5.3 (lem_radial_witness, with the hypothesis v ∈ Λ that the printed
+    statement omits), and Theorem 5.4 (thm_e8_floor:
     [E₈ : Γ] ≥ 2401 for every full-rank sublattice Γ ≤ E₈ of width d(E₈, Γ) ≥ 1, with an
     existential index-2401 witness of strict width > 1, realized
     explicitly by (3+ω)E₈ in cor_exact_widths_D4_E6Dual_E8, conditional on Blichfeldt's theorem
-    γ₈ ≤ 2 given as an explicit hypothesis). Not formalized: Proposition 2.3 as a meta-protocol
+    γ₈ ≤ 2 given as an explicit hypothesis). Not formalized: equation (1) of Section 1 and the
+    Section 2 remarks before Proposition 2.1 and after Lemma 2.2 (diam V₀ = 2R, the free interval of
+    the coset coloring, the search window); Proposition 2.3 as a meta-protocol
     statement (Theorems 3.1 and 3.2 instead use a self-contained 1-skeleton normal-cone closure
     and supporting-vector soundness proof in Lean); Theorem 3.3 (χ(ℝ⁷, [1, 103/100]) ≤ 1029, left
     out for size: its 7D Voronoi cell has 30,368 vertices) and the alternative 64-piece 6D
     refinement bound diam² V₀ < 7; the general Section 3.3 lamination prose bounds (index product,
     diam² V₀ growth ≤ t², and horizontal distance non-decrease); Theorem 3.4 (χ(ℝ⁹) ≤ 7203, left
-    out for size: its 9D Voronoi cell has 1,654,230 vertices); the exact f-vector, Hermitian form,
+    out for size: its 9D Voronoi cell has 1,654,230 vertices), with the Section 3.4 data before it
+    and the remark after it that 7203 supersedes 9604; the exact f-vector, Hermitian form,
     second supporting-direction bound, and sublattice-scan remarks in Section 3.1 and exact
     R²/D_min² equalities in Sections 3.1–3.2; the Leech lattice Λ₂₄ and Coxeter–Todd lattice K₁₂
     cases of Corollary 4.5, Theorem 4.7 (ℝ²⁶), Corollary 4.8 (ℝ²⁵); the Section 4 remarks on
-    necessity/sufficiency of ρ ≤ √(7/3) and the 3-color block failure; the Section 5 remark on
+    necessity/sufficiency of ρ ≤ √(7/3), the 3-color block failure and the width a last block needs; the Section 5 remark on
     admissibility of s* = (diam V₀ + λ₁)²; and the Section 5 remarks on bcc, E₆*, and Λ₂₄ index
     floors.
   sorry_count: 0
@@ -189,8 +193,11 @@ fidelity:
     (without requiring IsFullLattice or 0 < n), and Lemma 5.1 (lem_inradius) holds for every vector v
     with minNorm Λ ≤ ‖v‖; both are strictly more general than the paper's statements. Lemma 5.3
     (lem_radial_witness) quantifies over real s ∈ (0, 1/2) rather than restricting to ℚ, and it
-    states two hypotheses that the printed statement leaves implicit: v ∈ Λ, which the paper's proof
-    uses when it takes ⟨v, u⟩ to be a multiple of 1/e, and a positive natural denominator e.
+    states two hypotheses that the printed statement leaves out: a positive natural denominator e,
+    and v ∈ Λ, which the paper's proof uses when it takes ⟨v, u⟩ to be a multiple of 1/e. The second
+    is a necessary repair and a stronger hypothesis than the printed one: for Λ = ℤ, e = 1, v = 9/4
+    and s = 1/4 the printed hypotheses hold and s v = 9/16 is outside V₀ = [-1/2, 1/2]. The results
+    table therefore gives Lemma 5.3 as adapted.
 
 review:
   status: "self-assessed"
@@ -219,6 +226,16 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "The first conjuncts of thm_dim4_43 and thm_dim5_132 exhibit the counterexample to ABPR's lattice-coloring optimality conjecture in ℝ⁴ and ℝ⁵: full-rank lattice pairs (Λ, Γ) of index 43 (width > 1.00411) in ℝ⁴ and index 132 (width > 101/100) in ℝ⁵."
+    - source: "arXiv:2609.20436v1, Section 1, equation (1) (χ(ℝⁿ) = χ(ℝⁿ, [1, 1]) ≤ χ(ℝⁿ, [1, ℓ]) for ℓ ≥ 1)"
+      lean: "none"
+      module: "none"
+      status: "not formalized"
+      note: "No compared theorem states the monotonicity in ℓ or the identification of χ(ℝⁿ) with the ℓ = 1 case. The theorems that bound an interval chromatic number state the bound on χ(ℝⁿ) as a separate conjunct (ChromaticLe)."
+    - source: "arXiv:2609.20436v1, Section 2, before Proposition 2.1 (diam V₀ = 2R with R the covering radius; for the coset coloring, the open interval (diam V₀, D(Γ)) is free of same-colored distances)"
+      lean: "none"
+      module: "none"
+      status: "not formalized"
+      note: "No compared theorem states either. prop_width_criterion states the chromatic consequence, the bounds on χ(ℝⁿ, [1, ℓ]) and χ(ℝⁿ), and not the statement about the coset coloring itself."
     - source: "arXiv:2609.20436v1, Proposition 2.1 (prop:crit)"
       lean: "UpperBoundsChromaticNumbers.prop_width_criterion"
       module: "Challenge"
@@ -254,12 +271,12 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "Exhibits a full-rank lattice pair in ℝ⁵ of index 132 and width > 101/100, proving χ(ℝ⁵, [1, ℓ]) ≤ 132 for all 1 ≤ ℓ ≤ 101/100 and χ(ℝ⁵) ≤ 132."
-    - source: "arXiv:2609.20436v1, Section 3.2 prose claims (exact R², D_min², 62 facets, 720 vertices, Smith form)"
+    - source: "arXiv:2609.20436v1, Section 3.2 prose claims (leading principal minors of Q, exact R², D_min², 62 facets, 720 vertices, Smith form)"
       lean: "none"
       module: "none"
       status: "not formalized"
       note: "We prove the rational bounds sufficient for Theorem 3.2 and index 132 without formalizing exact R² and D_min² equalities or Smith normal form."
-    - source: "arXiv:2609.20436v1, Section 3.3 prose claims (lamination index [Λ : Γ] = [Λ' : Γ'] m, squared diameter bound diam² V₀(Λ) ≤ diam² V₀(Λ') + t², and horizontal cell-distance non-decrease)"
+    - source: "arXiv:2609.20436v1, Section 3.3 prose claims (lamination index [Λ : Γ] = [Λ' : Γ'] m, squared diameter bound diam² V₀(Λ) ≤ diam² V₀(Λ') + t², horizontal cell-distance non-decrease, and the data of the 7-dimensional construction: λ₁² = 3 for the Gram matrix ¾M of E₆*, det C = 1029)"
       lean: "none"
       module: "none"
       status: "not formalized"
@@ -344,11 +361,11 @@ alignment:
       module: "none"
       status: "not formalized"
       note: "Left out at Gate 1: rests on the Leech lattice Λ₂₄ having Eisenstein structure and ρ(Λ₂₄) = √2."
-    - source: "arXiv:2609.20436v1, Section 4 prose remark after Corollary 4.8 (3-color block failure 6/7 + 1/4 > 1)"
+    - source: "arXiv:2609.20436v1, Section 4 prose remark after Corollary 4.8 (3-color block failure 6/7 + 1/4 > 1; the budget 1/7 left by E₈/2401 requires a last block of width d ≥ √7)"
       lean: "none"
       module: "none"
       status: "not formalized"
-      note: "Elementary arithmetic remark left out of Challenge.lean."
+      note: "Remarks on the product-rule budget, left out of Challenge.lean. The paper gives the first planar index reaching d ≥ √7, 19, as a numerical observation and not as a result."
     - source: "arXiv:2609.20436v1, Lemma 5.1 (lem:inradius)"
       lean: "UpperBoundsChromaticNumbers.lem_inradius"
       module: "Challenge"
@@ -367,8 +384,8 @@ alignment:
     - source: "arXiv:2609.20436v1, Lemma 5.3 (lem:radial)"
       lean: "UpperBoundsChromaticNumbers.lem_radial_witness"
       module: "Challenge"
-      status: "proved"
-      note: "Proves the radial witness bound s v ∈ V₀ and D(v) ≤ (1 - 2s) √N."
+      status: "adapted"
+      note: "States the hypothesis v ∈ Λ, which the printed Lemma 5.3 omits and its proof uses; without it the printed statement fails (Λ = ℤ, e = 1, v = 9/4, s = 1/4). Under it, proves s v ∈ V₀ and D(v) ≤ (1 - 2s) √N, for real s ∈ (0, 1/2) and a positive natural e (divergence 11)."
     - source: "arXiv:2609.20436v1, Theorem 5.4 (thm:e8)"
       lean: "UpperBoundsChromaticNumbers.thm_e8_floor"
       module: "Challenge"

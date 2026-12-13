@@ -60,7 +60,7 @@ in [`comparator.json`](comparator.json)), built over the shared definitions in
 | Corollary 4.8 ($\mathbb{R}^9$, 9604) | `cor_dim9_9604` | Proved |
 | Lemma 5.1 | `lem_inradius` | Proved |
 | Proposition 5.2 | `prop_shell_floor` | Conditional (explicit `hHermite`) |
-| Lemma 5.3 | `lem_radial_witness` | Proved |
+| Lemma 5.3 | `lem_radial_witness` | Adapted (states $v \in \Lambda$, which the printed lemma omits and its proof uses) |
 | Theorem 5.4 ($E_8$ floor $\ge 2401$) | `thm_e8_floor` | Conditional (explicit Blichfeldt `hBlichfeldt`: $\gamma_8 \le 2$); floor stated for width $\ge 1$ |
 
 A non-vacuity check is proved in
@@ -101,7 +101,8 @@ The complete result-by-result inventory is recorded in `alignment.statements` in
 - **Leech lattice $\Lambda_{24}$ and Coxeter–Todd lattice $K_{12}$ cases** of Corollary 4.5,
   Theorem 4.7 ($\mathbb{R}^{26}$), Corollary 4.8 ($\mathbb{R}^{25}$), and the Section 5 remarks
   on $\mathrm{bcc}$, $E_6^*$, and $\Lambda_{24}$ index floors.
-- **Minor prose remarks** in Sections 2, 4 and 5 (the search window after Lemma 2.2,
+- **Minor prose remarks** in Sections 1, 2, 4 and 5 (equation (1); $\operatorname{diam} V_0 = 2R$ and the
+  free interval of the coset coloring; the search window after Lemma 2.2; the width a last block needs;
   necessity/sufficiency of $\rho \le \sqrt{7/3}$,
   the 3-color block failure $6/7 + 1/4 > 1$, and admissibility of $s^* = (\operatorname{diam} V_0 + \lambda_1)^2$).
 
