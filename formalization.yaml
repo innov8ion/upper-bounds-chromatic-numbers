@@ -7,11 +7,13 @@ project:
     Lean 4 / Mathlib formalization of arXiv:2609.20436v1 (L. L. Ivanov and N. V. Glushkova),
     proving new upper bounds for the chromatic numbers of Euclidean spaces with forbidden distance
     segments [1, ℓ]. The development formalizes the general lattice-coloring width criterion
-    (`prop_width_criterion`) and midpoint lemma (`lem_midpoint`); the explicit rational-certificate
-    bounds χ(ℝ⁴, [1, ℓ]) ≤ 43 for 1 ≤ ℓ ≤ 1.00411 (`thm_dim4_43`) and χ(ℝ⁵, [1, ℓ]) ≤ 132 for
-    1 ≤ ℓ ≤ 101/100 (`thm_dim5_132`), refuting the lattice-coloring optimality conjectures of
-    Arman, Bondarenko, Prymak, and Radchenko in dimensions 4 and 5 via kernel-checked 1-skeleton
-    normal-cone closure and supporting-vector certificates; the Eisenstein identity
+    (`prop_width_criterion`) and midpoint lemma (`lem_midpoint`); the bounds
+    χ(ℝ⁴, [1, ℓ]) ≤ 43 for 1 ≤ ℓ ≤ 1.00411 (`thm_dim4_43`) and χ(ℝ⁵, [1, ℓ]) ≤ 132 for
+    1 ≤ ℓ ≤ 101/100 (`thm_dim5_132`), each stating that a full-rank lattice pair of that index and
+    width exists (the statements do not name the paper's lattices) and proved via 1-skeleton
+    normal-cone closure and supporting-vector certificates, refuting the lattice-coloring
+    optimality conjectures of Arman, Bondarenko, Prymak, and Radchenko in dimensions 4 and 5; the
+    Eisenstein identity for nonzero Eisenstein integers
     (`thm_eisenstein_identity`, `prop_planar_lower`, `prop_eisenstein_upper`), exact covering ratio
     ρ = √2 and width √(7/6) for D₄, E₆*, and E₈ (`cor_exact_widths_D4_E6Dual_E8`), the orthogonal
     product rule (`prop_product_rule`), and the analytic upper bounds χ(ℝ¹⁰, [1, ℓ]) ≤ 45619 for
@@ -20,10 +22,11 @@ project:
     (`lem_inradius`), shell floor (`prop_shell_floor`, parameterized by a Hermite bound), radial
     witness (`lem_radial_witness`, which assumes v ∈ Λ where the printed Lemma 5.3 does not), and the index floor [E₈ : Γ] ≥ 2401 for every full-rank
     sublattice Γ ≤ E₈ of width at least 1, attained at index 2401 (`thm_e8_floor`), conditional on
-    Blichfeldt's theorem γ₈ ≤ 2 as an explicit hypothesis. Omitted from this
-    formalization are the 7- and 9-dimensional lamination certificates (χ(ℝ⁷) ≤ 1029 and
-    χ(ℝ⁹) ≤ 7203, left out for size: their Voronoi cells have 30,368 and 1,654,230 vertices) and
-    the Leech lattice Λ₂₄ and Coxeter–Todd lattice K₁₂ instantiations.
+    Blichfeldt's theorem γ₈ ≤ 2 as an explicit hypothesis. The main omissions
+    are Proposition 2.3, the 7- and 9-dimensional lamination certificates (χ(ℝ⁷) ≤ 1029 and
+    χ(ℝ⁹) ≤ 7203, left out for size: their Voronoi cells have 30,368 and 1,654,230 vertices),
+    the Leech lattice Λ₂₄ and Coxeter–Todd lattice K₁₂ instantiations, the Section 5 index floors
+    on bcc, E₆* and Λ₂₄, and auxiliary remarks of the prose; alignment.statements lists them all.
   authors:
     - "David I. Goldstick"
   license: "Apache-2.0"
@@ -44,12 +47,17 @@ sources:
     location: "https://arxiv.org/abs/2609.20436v1"
     relationship: "formalizes"
     note: >-
-      Primary source formalized. Proves the general width framework (Section 2), the explicit
-      rational-certificate bounds in ℝ⁴ and ℝ⁵ (Theorems 3.1 and 3.2), the Eisenstein identity,
-      product rule, exact widths on D₄, E₆*, and E₈, and analytic bounds in ℝ¹⁰ and ℝ⁹ (Section 4),
-      and the shell floor and E₈ index floor (Section 5; the paper's proof of Theorem 5.4 cites
-      Blichfeldt's theorem γ₈ = 2; the Lean statement takes the half it uses, γ₈ ≤ 2, as a hypothesis). Theorems 3.3 and 3.4 (ℝ⁷ and ℝ⁹ lamination certificates) and
-      the Λ₂₄ and K₁₂ instantiations are not formalized.
+      Primary source formalized. Formalizes Proposition 2.1 and Lemma 2.2 (Section 2); Theorems 3.1
+      and 3.2 in ℝ⁴ and ℝ⁵, each stating the chromatic bound and the existence of a lattice pair of
+      that index and width, without naming the paper's lattices; the Eisenstein identity for α ≠ 0,
+      product rule, exact widths on D₄, E₆*, and E₈, and analytic bounds in ℝ¹⁰ and ℝ⁹ (Section 4);
+      and, in Section 5, the inradius bound (Lemma 5.1), the shell floor (Proposition 5.2, conditional
+      on an explicit Hermite bound and stated for width ≥ 1), the radial witness (Lemma 5.3, adapted:
+      it assumes v ∈ Λ) and the E₈ index floor (Theorem 5.4, stated for width ≥ 1; the paper's proof
+      cites Blichfeldt's theorem γ₈ = 2, and the Lean statement takes the half it uses, γ₈ ≤ 2, as a
+      hypothesis). Proposition 2.3, Theorems 3.3 and 3.4 (ℝ⁷ and ℝ⁹ lamination certificates), the
+      Λ₂₄ and K₁₂ instantiations, the Section 5 floors on bcc, E₆* and Λ₂₄, and auxiliary remarks of
+      the prose are not formalized (see status.scope and alignment.statements).
     license: "unknown"
     author_endorsement: "not-contacted"
   - title: "Upper bounds on chromatic number of E^n in low dimensions"
@@ -86,8 +94,8 @@ status:
     (thm_dim5_132: a full-rank lattice pair of index 132 and width > 101/100 in ℝ⁵, hence
     χ(ℝ⁵, [1, ℓ]) ≤ 132 for 1 ≤ ℓ ≤ 101/100), together refuting the ABPR lattice-coloring
     optimality conjectures in ℝ⁴ and ℝ⁵; Proposition 4.1 (prop_planar_lower), Proposition 4.3
-    (prop_eisenstein_upper), Theorem 4.4 (thm_eisenstein_identity, including the index formula
-    [Λ : αΛ] = |α|ⁿ), Corollary 4.5 for D₄, E₆*, and E₈ (cor_exact_widths_D4_E6Dual_E8, with
+    (prop_eisenstein_upper, proved directly, without the general Lemma 4.2), Theorem 4.4
+    (thm_eisenstein_identity, for α ≠ 0, including the index formula [Λ : αΛ] = |α|ⁿ), Corollary 4.5 for D₄, E₆*, and E₈ (cor_exact_widths_D4_E6Dual_E8, with
     ρ = √2 proved directly in Lean without external assumptions), Proposition 4.6
     (prop_product_rule), Theorem 4.7 for ℝ¹⁰ (thm_dim10_45619: χ(ℝ¹⁰, [1, ℓ]) ≤ 45619 for
     1 ≤ ℓ < √(217/214)), Corollary 4.8 for ℝ⁹ (cor_dim9_9604: χ(ℝ⁹, [1, ℓ]) ≤ 9604 for
@@ -98,18 +106,20 @@ status:
     [E₈ : Γ] ≥ 2401 for every full-rank sublattice Γ ≤ E₈ of width d(E₈, Γ) ≥ 1, with an
     existential index-2401 witness of strict width > 1, realized
     explicitly by (3+ω)E₈ in cor_exact_widths_D4_E6Dual_E8, conditional on Blichfeldt's theorem
-    γ₈ ≤ 2 given as an explicit hypothesis). Not formalized: equation (1) of Section 1 and the
-    Section 2 remarks before Proposition 2.1 and after Lemma 2.2 (diam V₀ = 2R, the free interval of
-    the coset coloring, the search window); Proposition 2.3 as a meta-protocol
+    γ₈ ≤ 2 given as an explicit hypothesis). Proved as supporting theorems outside
+    the comparison: diam V₀ = 2R and D(v) ≥ ‖v‖ − diam V₀ (Section 2). Not formalized: equation (1)
+    of Section 1 and, in Section 2, the free interval of the coset coloring and the search window
+    after Lemma 2.2; Proposition 2.3 as a meta-protocol
     statement (Theorems 3.1 and 3.2 instead use a self-contained 1-skeleton normal-cone closure
     and supporting-vector soundness proof in Lean); Theorem 3.3 (χ(ℝ⁷, [1, 103/100]) ≤ 1029, left
     out for size: its 7D Voronoi cell has 30,368 vertices) and the alternative 64-piece 6D
     refinement bound diam² V₀ < 7; the general Section 3.3 lamination prose bounds (index product,
     diam² V₀ growth ≤ t², and horizontal distance non-decrease); Theorem 3.4 (χ(ℝ⁹) ≤ 7203, left
     out for size: its 9D Voronoi cell has 1,654,230 vertices), with the Section 3.4 data before it
-    and the remark after it that 7203 supersedes 9604; the exact f-vector, Hermitian form,
-    second supporting-direction bound, and sublattice-scan remarks in Section 3.1 and exact
-    R²/D_min² equalities in Sections 3.1–3.2; the Leech lattice Λ₂₄ and Coxeter–Todd lattice K₁₂
+    and the remark after it that 7203 supersedes 9604; the Hermitian form, ideal-norm index,
+    λ₁(Λ⋆)² = 1, exact f-vector, second supporting-direction bound, and sublattice-scan remarks in
+    Section 3.1, and the leading principal minors, Smith form, and exact R²/D_min² equalities in
+    Sections 3.1–3.2; the Leech lattice Λ₂₄ and Coxeter–Todd lattice K₁₂
     cases of Corollary 4.5, Theorem 4.7 (ℝ²⁶), Corollary 4.8 (ℝ²⁵); the Section 4 remarks on
     necessity/sufficiency of ρ ≤ √(7/3), the 3-color block failure and the width a last block needs; the Section 5 remark on
     admissibility of s* = (diam V₀ + λ₁)² and the rule for advancing it; and the Section 5 remarks on bcc, E₆*, and Λ₂₄ index
@@ -133,9 +143,9 @@ automation:
       models: ["Claude Fable 5.2"]
       framework: "Claude Code"
       tool_setup: "Claude Code desktop session with the repository's local verification scripts"
-      prompting_notes: "Corrections to descriptive wording only (README.md, formalization.yaml, .zenodo.json, and the module comment of UpperBoundsChromaticNumbers/Basic.lean); no statement or proof was changed"
+      prompting_notes: "Corrections to descriptive wording and the results table only (README.md, formalization.yaml, .zenodo.json, and comments in UpperBoundsChromaticNumbers/Basic.lean and two modules under Lemmas/); no statement or proof was changed"
   spend_usd: "subscription-based"
-  notes: "Human owner directed scope, Gate 1 decisions, and verification; Antigravity agent authored statements, independent certificate generators, and Lean proofs. Claude Fable 5.2 in Claude Code later corrected descriptive wording in the README and metadata, changing no statement or proof."
+  notes: "Human owner directed scope, Gate 1 decisions, and verification; Antigravity agent authored statements, independent certificate generators, and Lean proofs. Claude Fable 5.2 in Claude Code later corrected descriptive wording and the results table in the README, the metadata, and comments in three modules, changing no statement or proof."
 
 fidelity:
   divergences: >-
@@ -165,10 +175,14 @@ fidelity:
     Section 5, positive dimension hn : 0 < n (and 0 < s, 0 < ns i) and full-rank lattice hypotheses
     IsFullLattice (or IsEisensteinLattice) are stated explicitly to avoid degenerate empty-infimum
     or 0/0 cases.
-    6. Theorems 3.3 and 3.4 (ℝ⁷ and ℝ⁹ lamination certificates), the Section 3.3 lamination prose
-    bounds and 64-piece 6D refinement bound, the Section 4 remarks on ρ ≤ √(7/3) and the 3-color
-    block, the Section 5 remark on s* = (diam V₀ + λ₁)², and the Λ₂₄ and K₁₂ cases of Corollary
-    4.5, Theorem 4.7, Corollary 4.8, and Section 5 remarks are omitted.
+    6. Omitted from Challenge.lean are equation (1) of Section 1, the Section 2 remarks on the free
+    interval and the search window, Proposition 2.3, Theorems 3.3 and 3.4 (ℝ⁷ and ℝ⁹ lamination
+    certificates), the Section 3.3 lamination prose bounds and 64-piece 6D refinement bound, the
+    Section 3.4 data before Theorem 3.4 and the remark that 7203 supersedes 9604, the Λ₂₄ and K₁₂
+    cases of Corollary 4.5 and the Λ₂₄ cases of Theorem 4.7 (ℝ²⁶) and Corollary 4.8 (ℝ²⁵), the
+    Section 4 remarks on ρ ≤ √(7/3), the 3-color block failure and the width a last block needs,
+    and the Section 5 remarks on s* = (diam V₀ + λ₁)², advancing s*, and the bcc, E₆*, and Λ₂₄ index
+    floors.
     7. Theorems 3.1 and 3.2 (thm_dim4_43 and thm_dim5_132) explicitly include the witnessing
     full-rank lattice pair (Λ, Γ) of index 43 (width > 1.00411) in ℝ⁴ and index 132
     (width > 101/100) in ℝ⁵ in their signatures, exhibiting the counterexample to ABPR's
@@ -217,16 +231,22 @@ review:
     UpperBoundsChromaticNumbers/Defs.lean to eliminate module-private matchers, round 3 returned
     PASS by Claude Fable 5.2, a different model family from the model that drafted the statements,
     with no blocking issues. On 13 December 2026 the doc comment of
-    main_result_hypotheses_satisfiable and several descriptions in this file and the README were
-    reworded by Claude Fable 5.2; no statement changed, and Challenge.lean and comparator.json are
+    main_result_hypotheses_satisfiable and several descriptions in this file, the README and
+    .zenodo.json were reworded by Claude Fable 5.2; no statement changed, and Challenge.lean and comparator.json are
     as audited in round 3. The same day three further read-only statement audits were run by
     GPT-6 (Codex), a third model family, each in a fresh context. They read Challenge.lean with one
     doc comment reworded, a change that was not kept; its statements are those of the pinned file.
-    None found a Lean statement false, vacuous or weaker than the paper. Each returned FAIL on the
-    results table, for prose claims of the paper that had no row (four, then three, then two); all
-    are now rows marked not formalized. The second also found that lem_radial_witness states
-    v ∈ Λ, which the printed Lemma 5.3 omits, so that row is adapted. No audit was run after the
-    last additions, so none has confirmed that the table is complete. Not human peer review.
+    None found a false or vacuous Lean statement. The second identified a necessary additional
+    hypothesis in lem_radial_witness (v ∈ Λ, which the printed Lemma 5.3 omits), now recorded as
+    an adaptation. Each returned FAIL on the results table, for prose claims of the paper that had
+    no row (four, then three, then two); all are now recorded in rows. A review of the table and
+    descriptions by GPT-6 (Codex) and one by Gemini 4 Neon (High), the model that drafted the
+    statements, then found further faults in them: two results given as not formalized that
+    supporting theorems prove, the general Lemma 4.2 described as proved, the index formula's
+    restriction to α ≠ 0, and lists of omissions that had fallen behind the table. These are
+    corrected, together with comments in two modules under Lemmas/. Neither asked for a change to
+    a statement. No review has run since, so none has confirmed that the table is complete. Not
+    human peer review.
 
 alignment:
   namespace: "UpperBoundsChromaticNumbers"
@@ -242,11 +262,16 @@ alignment:
       module: "none"
       status: "not formalized"
       note: "No compared theorem states the monotonicity in ℓ or the identification of χ(ℝⁿ) with the ℓ = 1 case. Where a compared theorem also bounds χ(ℝⁿ), it states that bound as a separate conjunct (ChromaticLe); cor_exact_widths_D4_E6Dual_E8 and prop_product_rule bound the interval version only."
-    - source: "arXiv:2609.20436v1, Section 2, before Proposition 2.1 (diam V₀ = 2R with R the covering radius; for the coset coloring, the open interval (diam V₀, D(Γ)) is free of same-colored distances)"
+    - source: "arXiv:2609.20436v1, Section 2, before Proposition 2.1 (diam V₀ = 2R with R the covering radius)"
+      lean: "UpperBoundsChromaticNumbers.diam_voronoiCell_eq_two_mul_coveringRadius"
+      module: "UpperBoundsChromaticNumbers.Lemmas.LatticeBasic"
+      status: "proved"
+      note: "A supporting theorem, for full-rank lattices. It is not among the compared theorems."
+    - source: "arXiv:2609.20436v1, Section 2, before Proposition 2.1 (for the coset coloring, the open interval (diam V₀, D(Γ)) is free of same-colored distances)"
       lean: "none"
       module: "none"
       status: "not formalized"
-      note: "No compared theorem states either. prop_width_criterion states the chromatic consequence, the bounds on χ(ℝⁿ, [1, ℓ]) and χ(ℝⁿ), and not the statement about the coset coloring itself."
+      note: "No declaration states it. prop_width_criterion states the chromatic consequence, the bounds on χ(ℝⁿ, [1, ℓ]) and χ(ℝⁿ), and not the statement about the coset coloring itself."
     - source: "arXiv:2609.20436v1, Proposition 2.1 (prop:crit)"
       lean: "UpperBoundsChromaticNumbers.prop_width_criterion"
       module: "Challenge"
@@ -257,11 +282,16 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "Midpoint identity D(v) = 2 dist(v/2, V₀) proved for every additive subgroup Λ ⊂ ℝⁿ."
-    - source: "arXiv:2609.20436v1, Section 2, after Lemma 2.2 (search window (eq:window): D(v) ≥ ‖v‖ − diam V₀, so D(v) ≥ ℓ diam V₀ can fail only for ‖v‖ < (1 + ℓ) diam V₀ = 2(1 + ℓ)R)"
+    - source: "arXiv:2609.20436v1, Section 2, after Lemma 2.2 (D(v) ≥ ‖v‖ − diam V₀)"
+      lean: "UpperBoundsChromaticNumbers.norm_sub_diam_le_cellDist"
+      module: "UpperBoundsChromaticNumbers.Lemmas.LatticeBasic"
+      status: "proved"
+      note: "A supporting theorem, for full-rank lattices. It is not among the compared theorems."
+    - source: "arXiv:2609.20436v1, Section 2, after Lemma 2.2 (search window (eq:window): D(v) ≥ ℓ diam V₀ can fail only for ‖v‖ < (1 + ℓ) diam V₀ = 2(1 + ℓ)R, a complete search bound)"
       lean: "none"
       module: "none"
       status: "not formalized"
-      note: "No compared theorem states it. The inequality ‖v‖ − diam V₀ ≤ D(v) is proved for full-rank lattices as an internal lemma (norm_sub_diam_le_cellDist in UpperBoundsChromaticNumbers/Lemmas/LatticeBasic.lean); the window and its use as a complete search bound belong to the certificate protocol of Proposition 2.3, which is not formalized."
+      note: "No declaration states the window or its use as a complete search bound. They belong to the certificate protocol of Proposition 2.3, which is not formalized."
     - source: "arXiv:2609.20436v1, Proposition 2.3 (prop:protocol)"
       lean: "none"
       module: "none"
@@ -272,7 +302,7 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "Exhibits a full-rank lattice pair in ℝ⁴ of index 43 and width > 1.00411, proving χ(ℝ⁴, [1, ℓ]) ≤ 43 for all 1 ≤ ℓ ≤ 1.00411 and χ(ℝ⁴) ≤ 43."
-    - source: "arXiv:2609.20436v1, Section 3.1 prose claims (Eisenstein Gram form (4), the index of an S-invariant sublattice being the norm of an ideal of ℤ[ω], 43 = N(7 + ω), λ₁(Λ⋆)² = 1, exact diam² V₀, D(Γ⋆)² and width d, second supporting-direction bound, f-vector, 88 submodules, and optimality over 81,400 index-43 sublattices)"
+    - source: "arXiv:2609.20436v1, Section 3.1 prose claims (an S-invariant lattice as a ℤ[ω]-module of rank 2, with the S-invariant forms the real parts of Hermitian forms; Eisenstein Gram form (4); the index of an S-invariant sublattice being the norm of an ideal of ℤ[ω], 43 = N(7 + ω), λ₁(Λ⋆)² = 1, exact diam² V₀, D(Γ⋆)² and width d, the minimum of D² attained on three pairs ±v in one orbit of Aut(Λ⋆) ≅ ℤ/6, second supporting-direction bound, f-vector, 88 submodules, and optimality over 81,400 index-43 sublattices)"
       lean: "none"
       module: "none"
       status: "not formalized"
@@ -282,12 +312,12 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "Exhibits a full-rank lattice pair in ℝ⁵ of index 132 and width > 101/100, proving χ(ℝ⁵, [1, ℓ]) ≤ 132 for all 1 ≤ ℓ ≤ 101/100 and χ(ℝ⁵) ≤ 132."
-    - source: "arXiv:2609.20436v1, Section 3.2 prose claims (leading principal minors of Q, exact R², D_min², 62 facets, 720 vertices, Smith form)"
+    - source: "arXiv:2609.20436v1, Section 3.2 prose claims (the displayed leading principal minors, which are those of the integer matrix 100000 Q; Γ = ker φ for the surjective φ, which combines characters mod 11, 3 and 4; exact R², D_min², 62 facets, 720 vertices, Smith form)"
       lean: "none"
       module: "none"
       status: "not formalized"
       note: "No compared theorem states these. Inside the proof of thm_dim5_132 we prove the rational bounds sufficient for Theorem 3.2 and index 132 without formalizing exact R² and D_min² equalities or Smith normal form."
-    - source: "arXiv:2609.20436v1, Section 3.3 prose claims (lamination index [Λ : Γ] = [Λ' : Γ'] m, squared diameter bound diam² V₀(Λ) ≤ diam² V₀(Λ') + t², horizontal cell-distance non-decrease, and the data of the 7-dimensional construction: λ₁² = 3 for the Gram matrix ¾M of E₆*, det C = 1029)"
+    - source: "arXiv:2609.20436v1, Section 3.3 prose claims (lamination index [Λ : Γ] = [Λ' : Γ'] m, squared diameter bound diam² V₀(Λ) ≤ diam² V₀(Λ') + t², horizontal cell-distance non-decrease, and the data of the 7-dimensional construction: λ₁² = 3 for the Gram matrix ¾M of E₆*, det C = 1029, with the three displayed blocks realizing the ideal of norm 7 in the complex coordinates of the base)"
       lean: "none"
       module: "none"
       status: "not formalized"
@@ -302,7 +332,7 @@ alignment:
       module: "none"
       status: "not formalized"
       note: "Left out for size: the 64 nonempty 6D refinement pieces are not formalized."
-    - source: "arXiv:2609.20436v1, Section 3.4 prose claims before Theorem 3.4 (|det C| = 7203 = 3·7⁴, Smith form diag(1,1,1,1,1,7,7,7,21) of C, and the a priori bound diam² V₀ ≤ 6 + t² giving only R² ≤ 1.8306 > 7/4)"
+    - source: "arXiv:2609.20436v1, Section 3.4 prose claims before Theorem 3.4 (A a Gram matrix of E₈ with det A = 1, |det C| = 7203 = 3·7⁴, Smith form diag(1,1,1,1,1,7,7,7,21) of C, and the a priori bound diam² V₀ ≤ 6 + t² giving only R² ≤ 1.8306 > 7/4)"
       lean: "none"
       module: "none"
       status: "not formalized"
@@ -326,12 +356,17 @@ alignment:
       lean: "UpperBoundsChromaticNumbers.prop_eisenstein_upper"
       module: "Challenge"
       status: "proved"
-      note: "Proves the six vertices ±ω^k q lie in V₀, V₀ ∩ P = H, and dist(α w/2, V₀) = ‖w‖ dist(α/2, H₁) for shortest w. Lemma 4.2 (lem:cell) is an internal helper used inside this proof."
-    - source: "arXiv:2609.20436v1, Theorem 4.4 (thm:eis) and Section 4 index formula [Λ : αΛ] = |α|ⁿ"
+      note: "Proves the six vertices ±ω^k q lie in V₀, V₀ ∩ P = H, and dist(α w/2, V₀) = ‖w‖ dist(α/2, H₁) for shortest w. The membership of the vertices is proved directly. The general sufficient condition of Lemma 4.2 (lem:cell), which the paper states for this proof, is not formalized."
+    - source: "arXiv:2609.20436v1, Section 4, opening sentence (index [Λ : αΛ] = |α|ⁿ for α ∈ ℤ[ω])"
+      lean: "UpperBoundsChromaticNumbers.thm_eisenstein_identity"
+      module: "Challenge"
+      status: "adapted"
+      note: "Stated for α ≠ 0 (a ≠ 0 ∨ b ≠ 0), a restriction the sentence omits and needs: 0·Λ has infinite index in a lattice of positive rank. Theorem 4.4 itself has the restriction. Divergence 9."
+    - source: "arXiv:2609.20436v1, Theorem 4.4 (thm:eis), for α ∈ ℤ[ω] ∖ {0}"
       lean: "UpperBoundsChromaticNumbers.thm_eisenstein_identity"
       module: "Challenge"
       status: "proved"
-      note: "Proves the index formula, the general identity D(αΛ) = 2 λ₁(Λ) dist(α/2, H₁), attainment iff w is shortest for |α| > 1, the α = 3+ω formulas, and D(mΛ) = (m-1) λ₁(Λ) for m ≥ 2."
+      note: "For α ≠ 0, proves the index formula [Λ : αΛ] = |α|ⁿ, the general identity D(αΛ) = 2 λ₁(Λ) dist(α/2, H₁), attainment iff w is shortest for |α| > 1, the α = 3+ω formulas, and D(mΛ) = (m-1) λ₁(Λ) for m ≥ 2."
     - source: "arXiv:2609.20436v1, Corollary 4.5 (cor:widths), D₄, E₆*, and E₈ cases"
       lean: "UpperBoundsChromaticNumbers.cor_exact_widths_D4_E6Dual_E8"
       module: "Challenge"

@@ -23,14 +23,14 @@ periodic Voronoi-cell lattice colorings $(\Lambda, \Gamma)$:
 3. **Eisenstein lattices and the orthogonal product rule (Section 4):** For any full-rank lattice
    $\Lambda$ equipped with an orthogonal order-$3$ isometry $\omega$ ($\omega^2 + \omega + I = 0$)
    preserving $\Lambda$, the exact Eisenstein identity $D(\alpha\Lambda) = 2\lambda_1(\Lambda)\operatorname{dist}(\alpha/2, H_1)$
-   and index formula $[\Lambda : \alpha\Lambda] = |\alpha|^n$ hold. Combining this with $\rho = \sqrt{2}$
+   and index formula $[\Lambda : \alpha\Lambda] = |\alpha|^n$ hold for every $\alpha \in \mathbb{Z}[\omega] \setminus \{0\}$. Combining this with $\rho = \sqrt{2}$
    for $D_4$, $E_6^*$, and $E_8$ yields exact widths $\sqrt{7/6}$ and colorings of indices $49$, $343$,
    and $2401$. An orthogonal direct-sum product rule then gives
    $\chi(\mathbb{R}^{10}, [1, \ell]) \le 45619$ for $1 \le \ell < \sqrt{217/214}$ (via $E_8 \oplus A_2$,
    breaking $3^{10}$ in $\mathbb{R}^{10}$) and $\chi(\mathbb{R}^9, [1, \ell]) \le 9604$ for
    $1 \le \ell < \sqrt{63/61}$ (via $E_8 \oplus \mathbb{Z}$).
 4. **Shell-exclusion index floors and optimality on $E_8$ (Section 5):** An inradius upper bound
-   $D(v) \le \|v\| - \lambda_1(\Lambda)$, a Hermite-constant shell floor for $[\Lambda : \Gamma]$,
+   $D(v) \le \|v\| - \lambda_1(\Lambda)$ whenever $\|v\| \ge \lambda_1(\Lambda)$, a Hermite-constant shell floor for $[\Lambda : \Gamma]$,
    a radial Voronoi witness lemma, and Theorem 5.4: if $\Gamma \subset E_8$ defines a proper coloring,
    then $[\,E_8 : \Gamma\,] \ge 2401$, with equality for $(3+\omega)E_8$. The paper's proof cites
    Blichfeldt's value $\gamma_8 = 2$ of the Hermite constant and uses properness only through
@@ -52,14 +52,14 @@ in [`comparator.json`](comparator.json)), built over the shared definitions in
 | Theorem 3.1 ($\mathbb{R}^4$, index 43) | `thm_dim4_43` | Proved |
 | Theorem 3.2 ($\mathbb{R}^5$, index 132) | `thm_dim5_132` | Proved |
 | Proposition 4.1 | `prop_planar_lower` | Proved |
-| Proposition 4.3 (and Lemma 4.2) | `prop_eisenstein_upper` | Proved |
-| Theorem 4.4 & index formula | `thm_eisenstein_identity` | Proved |
+| Proposition 4.3 | `prop_eisenstein_upper` | Proved (directly; the general Lemma 4.2 is not formalized) |
+| Theorem 4.4 & index formula, for $\alpha \ne 0$ | `thm_eisenstein_identity` | Proved; the index formula is adapted where the sentence that opens Section 4 prints it without $\alpha \ne 0$ |
 | Corollary 4.5 ($D_4, E_6^*, E_8$) | `cor_exact_widths_D4_E6Dual_E8` | Proved |
 | Proposition 4.6 | `prop_product_rule` | Proved |
 | Theorem 4.7 ($\mathbb{R}^{10}$, 45619) | `thm_dim10_45619` | Proved |
 | Corollary 4.8 ($\mathbb{R}^9$, 9604) | `cor_dim9_9604` | Proved |
 | Lemma 5.1 | `lem_inradius` | Proved |
-| Proposition 5.2 | `prop_shell_floor` | Conditional (explicit `hHermite`) |
+| Proposition 5.2 | `prop_shell_floor` | Conditional (explicit `hHermite`); floor stated for width $\ge 1$ |
 | Lemma 5.3 | `lem_radial_witness` | Adapted (states $v \in \Lambda$, which the printed lemma omits and its proof uses) |
 | Theorem 5.4 ($E_8$ floor $\ge 2401$) | `thm_e8_floor` | Conditional (explicit Blichfeldt `hBlichfeldt`: $\gamma_8 \le 2$); floor stated for width $\ge 1$ |
 
@@ -74,8 +74,8 @@ $\mathbb{R}^8$) is Blichfeldt's theorem; it is not proved here and remains an ex
 ## Proof Architecture
 
 - [`UpperBoundsChromaticNumbers/Defs.lean`](UpperBoundsChromaticNumbers/Defs.lean) — All 22 custom definitions matching `Challenge.lean` in identical declaration order.
-- [`UpperBoundsChromaticNumbers/Lemmas/LatticeBasic.lean`](UpperBoundsChromaticNumbers/Lemmas/LatticeBasic.lean) — Full-rank lattice properties, Voronoi cell compactness and nearest-point existence, sublattice covolume/index identity, Proposition 2.1, Lemma 2.2, Lemma 5.1, Proposition 5.2, and Lemma 5.3.
-- [`UpperBoundsChromaticNumbers/Lemmas/Eisenstein.lean`](UpperBoundsChromaticNumbers/Lemmas/Eisenstein.lean) — Hexagonal Voronoi cell geometry (`hexCell`, `hexDist`), Proposition 4.1, Lemma 4.2, Proposition 4.3, index formula $[\Lambda : \alpha\Lambda] = |\alpha|^n$, and Theorem 4.4.
+- [`UpperBoundsChromaticNumbers/Lemmas/LatticeBasic.lean`](UpperBoundsChromaticNumbers/Lemmas/LatticeBasic.lean) — Full-rank lattice properties, Voronoi cell compactness and nearest-point existence, sublattice covolume/index identity, Proposition 2.1, Lemma 2.2, Lemma 5.1, Proposition 5.2 (conditionally on `hHermite`, for width $\ge 1$), and Lemma 5.3 (adapted: it assumes $v \in \Lambda$). Also two supporting theorems outside the comparison: $\operatorname{diam} V_0 = 2R$ and $D(v) \ge \|v\| - \operatorname{diam} V_0$.
+- [`UpperBoundsChromaticNumbers/Lemmas/Eisenstein.lean`](UpperBoundsChromaticNumbers/Lemmas/Eisenstein.lean) — Hexagonal Voronoi cell geometry (`hexCell`, `hexDist`), Proposition 4.1, Proposition 4.3 (proved directly, without the general Lemma 4.2), the index formula $[\Lambda : \alpha\Lambda] = |\alpha|^n$ for $\alpha \ne 0$, and Theorem 4.4.
 - [`UpperBoundsChromaticNumbers/Lemmas/ConcreteLattices.lean`](UpperBoundsChromaticNumbers/Lemmas/ConcreteLattices.lean) — Explicit Eisenstein isometries and direct Lean proofs of $\rho = \sqrt{2}$ for $D_4$, $E_6^*$, and $E_8$, proving Corollary 4.5, Theorem 5.4 (conditionally on `hBlichfeldt`), and `main_result_hypotheses_satisfiable`.
 - [`UpperBoundsChromaticNumbers/Lemmas/ProductRule.lean`](UpperBoundsChromaticNumbers/Lemmas/ProductRule.lean) — Orthogonal block direct-sum Voronoi geometry and Proposition 4.6, plus $A_2$ and $\mathbb{Z}$ factor proofs for Theorem 4.7 ($\mathbb{R}^{10}$) and Corollary 4.8 ($\mathbb{R}^9$).
 - [`UpperBoundsChromaticNumbers/Lemmas/PolytopeClosure.lean`](UpperBoundsChromaticNumbers/Lemmas/PolytopeClosure.lean) — General soundness proofs for the computational certificates: explicit integer Cholesky Gram embedding, Hahn–Banach 1-skeleton normal-cone closure for covering radii, Fincke–Pohst integer-Cholesky window completeness, supporting-vector Cauchy–Schwarz lower bounds on `cellDist`, and balanced-tree kernel checkers (`CertTree`, `FPTree`).
@@ -95,14 +95,13 @@ The complete result-by-result inventory is recorded in `alignment.statements` in
   (omitted for size: the 7D and 9D Voronoi cells have $30{,}368$ and $1{,}654{,}230$ vertices).
 - **Proposition 2.3** as a standalone meta-protocol statement (Theorems 3.1 and 3.2 are proved via a
   self-contained 1-skeleton normal-cone closure and supporting-vector soundness theorem in Lean).
-- **Section 3.1–3.2 auxiliary remarks** (Hermitian form formula (4), the ideal-norm index of invariant sublattices, $\lambda_1(\Lambda_\star)^2 = 1$, exact $R^2$/$D_{\min}^2$
+- **Section 3.1–3.2 auxiliary remarks** (Hermitian form formula (4), the ideal-norm index of invariant sublattices, $\lambda_1(\Lambda_\star)^2 = 1$, leading principal minors, exact $R^2$/$D_{\min}^2$
   equalities, second supporting-direction bound, $f$-vectors, Smith form, and the scan over
   $81{,}400$ index-$43$ sublattices).
-- **Leech lattice $\Lambda_{24}$ and Coxeter–Todd lattice $K_{12}$ cases** of Corollary 4.5,
-  Theorem 4.7 ($\mathbb{R}^{26}$), Corollary 4.8 ($\mathbb{R}^{25}$), and the Section 5 remarks
-  on $\mathrm{bcc}$, $E_6^*$, and $\Lambda_{24}$ index floors.
-- **Minor prose remarks** in Sections 1, 2, 4 and 5 (equation (1); $\operatorname{diam} V_0 = 2R$ and the
-  free interval of the coset coloring; the search window after Lemma 2.2; the width a last block needs;
+- **Leech lattice $\Lambda_{24}$ and Coxeter–Todd lattice $K_{12}$ cases** of Corollary 4.5, the
+  $\Lambda_{24}$ cases of Theorem 4.7 ($\mathbb{R}^{26}$) and Corollary 4.8 ($\mathbb{R}^{25}$), and the
+  Section 5 remarks on $\mathrm{bcc}$, $E_6^*$, and $\Lambda_{24}$ index floors.
+- **Minor prose remarks** in Sections 1, 2, 4 and 5 (equation (1); the free interval of the coset coloring; the search window after Lemma 2.2; the width a last block needs;
   necessity/sufficiency of $\rho \le \sqrt{7/3}$,
   the 3-color block failure $6/7 + 1/4 > 1$, and admissibility of $s^* = (\operatorname{diam} V_0 + \lambda_1)^2$ with the rule for advancing it).
 

@@ -10,7 +10,8 @@ public section
 # Eisenstein Lattices and the Eisenstein Identity (Section 4)
 
 Proves the hexagonal Voronoi cell geometry (`hexCell`, `hexDist`), Proposition 4.1,
-Lemma 4.2, Proposition 4.3, the index formula `[Λ : αΛ] = |α|ⁿ`, and Theorem 4.4.
+Proposition 4.3 (directly, without the general Lemma 4.2), the index formula
+`[Λ : αΛ] = |α|ⁿ` for `α ≠ 0`, and Theorem 4.4.
 -/
 
 namespace UpperBoundsChromaticNumbers
