@@ -18,7 +18,7 @@ at `E₈` and `(3 + ω) E₈` (it is Blichfeldt's theorem, which is not proved h
 namespace UpperBoundsChromaticNumbers
 
 /-- Non-vacuity sanity check: `E₈` is a full-rank Eisenstein lattice with a shortest vector `w`,
-a proper-coloring sublattice `Γ = (3 + ω) E₈` of index `2401` and width `√(7/6) > 1`, integral
+a full-rank sublattice `Γ = (3 + ω) E₈ ≤ E₈` with `1 < coloringWidth E₈ Γ`, integral
 inner products (`e = 1`), shell floor hypotheses at `(γ = 2, s* = 14)` on `(E₈, Γ)`, and radial
 witness vector `v ∈ E₈` with `‖v‖² = 12` at `s = 1/4`. This confirms simultaneous satisfiability
 of the hypotheses of `prop_width_criterion`, `prop_planar_lower`, `prop_eisenstein_upper`,
