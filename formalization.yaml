@@ -107,21 +107,25 @@ status:
     existential index-2401 witness of strict width > 1, realized
     explicitly by (3+ω)E₈ in cor_exact_widths_D4_E6Dual_E8, conditional on Blichfeldt's theorem
     γ₈ ≤ 2 given as an explicit hypothesis). Proved as supporting theorems outside
-    the comparison: diam V₀ = 2R and D(v) ≥ ‖v‖ − diam V₀ (Section 2). Not formalized: equation (1)
-    of Section 1 and, in Section 2, the free interval of the coset coloring and the search window
-    after Lemma 2.2; Proposition 2.3 as a meta-protocol
+    the comparison: central symmetry and convexity of V₀, diam V₀ = 2R, V₀ inside the ball of radius R and
+    D(v) ≥ ‖v‖ − diam V₀ (Section 2), and det T = 43 for the matrix T of Section 3.1 (a private theorem).
+    Formalized in part: the explicit lattices of Sections 3.1 and 3.2, which the proofs of thm_dim4_43
+    and thm_dim5_132 use and their statements do not name; and the description of the hexagon H₁ of
+    Section 4, by two private lemmas. Not formalized: equation (1)
+    of Section 1 and, in Section 2, that V₀ is a polytope, the two kinds of same-colored pairs, the
+    free interval of the coset coloring and the search window after Lemma 2.2; Proposition 2.3 as a meta-protocol
     statement (Theorems 3.1 and 3.2 instead use a self-contained 1-skeleton normal-cone closure
     and supporting-vector soundness proof in Lean); Theorem 3.3 (χ(ℝ⁷, [1, 103/100]) ≤ 1029, left
     out for size: its 7D Voronoi cell has 30,368 vertices) and the alternative 64-piece 6D
     refinement bound diam² V₀ < 7; the general Section 3.3 lamination prose bounds (index product,
     diam² V₀ growth ≤ t², and horizontal distance non-decrease); Theorem 3.4 (χ(ℝ⁹) ≤ 7203, left
     out for size: its 9D Voronoi cell has 1,654,230 vertices), with the Section 3.4 data before it
-    and the remark after it that 7203 supersedes 9604; the Hermitian form, ideal-norm index,
+    and the remark after it that 7203 supersedes 9604; the Hermitian form, ideal-norm index, integrality of 200000 Q,
     λ₁(Λ⋆)² = 1, exact f-vector, second supporting-direction bound, and sublattice-scan remarks in
     Section 3.1, and the leading principal minors, Smith form, and exact R²/D_min² equalities in
     Sections 3.1–3.2; the Leech lattice Λ₂₄ and Coxeter–Todd lattice K₁₂
     cases of Corollary 4.5, Theorem 4.7 (ℝ²⁶), Corollary 4.8 (ℝ²⁵); the Section 4 remarks on
-    necessity/sufficiency of ρ ≤ √(7/3), the 3-color block failure and the width a last block needs; the Section 5 remark on
+    necessity/sufficiency of ρ ≤ √(7/3), the horizontal floors D_min = √7, the 3-color block failure and the width a last block needs; the Section 5 remark on
     admissibility of s* = (diam V₀ + λ₁)² and the rule for advancing it; and the Section 5 remarks on bcc, E₆*, and Λ₂₄ index
     floors.
   sorry_count: 0
@@ -162,8 +166,9 @@ fidelity:
     strict width d > 1. In thm_e8_floor, the equality part is stated existentially (∃ Γ ≤ E8Lattice
     with 1 < coloringWidth E8Lattice Γ and index 2401), while cor_exact_widths_D4_E6Dual_E8
     explicitly constructs the witness (3 + ω) E₈ with width √(7/6) > 1 and index 2401.
-    3. In Theorems 3.1 and 3.2 (thm_dim4_43 and thm_dim5_132), the theorem signatures state only
-    that a witnessing full-rank lattice pair (Λ, Γ) exists; the proof uses the exact
+    3. In Theorems 3.1 and 3.2 (thm_dim4_43 and thm_dim5_132), the lattice-pair conjuncts assert
+    that a full-rank pair of that index and width exists, without naming the paper's lattices, and
+    the remaining conjuncts state the interval and unit-distance chromatic bounds; the proof uses the exact
     lattices and parameters of Sections 3.1 and 3.2 via a 1-skeleton normal-cone closure
     certificate and supporting-vector Cauchy–Schwarz bounds rather than Voronoi relevant-vector
     completeness and KKT equality. The exact f-vectors, exact R² and D_min² equalities, Hermitian
@@ -175,13 +180,13 @@ fidelity:
     Section 5, positive dimension hn : 0 < n (and 0 < s, 0 < ns i) and full-rank lattice hypotheses
     IsFullLattice (or IsEisensteinLattice) are stated explicitly to avoid degenerate empty-infimum
     or 0/0 cases.
-    6. Omitted from Challenge.lean are equation (1) of Section 1, the Section 2 remarks on the free
-    interval and the search window, Proposition 2.3, Theorems 3.3 and 3.4 (ℝ⁷ and ℝ⁹ lamination
+    6. Omitted from Challenge.lean are equation (1) of Section 1, the Section 2 remarks on the polytope V₀,
+    same-colored pairs, the free interval and the search window, Proposition 2.3, Theorems 3.3 and 3.4 (ℝ⁷ and ℝ⁹ lamination
     certificates), the Section 3.3 lamination prose bounds and 64-piece 6D refinement bound, the
     Section 3.4 data before Theorem 3.4 and the remark that 7203 supersedes 9604, the Λ₂₄ and K₁₂
     cases of Corollary 4.5 and the Λ₂₄ cases of Theorem 4.7 (ℝ²⁶) and Corollary 4.8 (ℝ²⁵), the
-    Section 4 remarks on ρ ≤ √(7/3), the 3-color block failure and the width a last block needs,
-    and the Section 5 remarks on s* = (diam V₀ + λ₁)², advancing s*, and the bcc, E₆*, and Λ₂₄ index
+    Section 4 remarks on ρ ≤ √(7/3), the floors D_min = √7, the 3-color block failure and the width a
+    last block needs, and the Section 5 remarks on s* = (diam V₀ + λ₁)², advancing s*, and the bcc, E₆*, and Λ₂₄ index
     floors.
     7. Theorems 3.1 and 3.2 (thm_dim4_43 and thm_dim5_132) explicitly include the witnessing
     full-rank lattice pair (Λ, Γ) of index 43 (width > 1.00411) in ℝ⁴ and index 132
@@ -245,8 +250,17 @@ review:
     supporting theorems prove, the general Lemma 4.2 described as proved, the index formula's
     restriction to α ≠ 0, and lists of omissions that had fallen behind the table. These are
     corrected, together with comments in two modules under Lemmas/. Neither asked for a change to
-    a statement. No review has run since, so none has confirmed that the table is complete. Not
-    human peer review.
+    a statement. An audit of the record alone by GPT-6 (Codex), with the paper's source and every
+    Lean module, then returned FAIL: det T = 43, which a private theorem proves, had no row; the
+    explicit lattices of Sections 3.1 and 3.2 had no row of their own; the doc comment of
+    main_result_hypotheses_satisfiable ran two checks together; and two doc comments in
+    Challenge.lean say more than their statements (that of thm_eisenstein_identity gives the index
+    formula without α ≠ 0, and that of thm_e8_floor gives the paper's title without the condition
+    of width at least 1). The first three are corrected, with the smaller points it listed. The
+    two doc comments are not: Challenge.lean is as audited in round 3, and changing a comment in it
+    takes a new statement audit. It found no fault in a statement and passed the two supporting
+    theorems of Section 2 that the table then named. No review has run since. Not human peer
+    review.
 
 alignment:
   namespace: "UpperBoundsChromaticNumbers"
@@ -262,16 +276,16 @@ alignment:
       module: "none"
       status: "not formalized"
       note: "No compared theorem states the monotonicity in ℓ or the identification of χ(ℝⁿ) with the ℓ = 1 case. Where a compared theorem also bounds χ(ℝⁿ), it states that bound as a separate conjunct (ChromaticLe); cor_exact_widths_D4_E6Dual_E8 and prop_product_rule bound the interval version only."
-    - source: "arXiv:2609.20436v1, Section 2, before Proposition 2.1 (diam V₀ = 2R with R the covering radius)"
-      lean: "UpperBoundsChromaticNumbers.diam_voronoiCell_eq_two_mul_coveringRadius"
+    - source: "arXiv:2609.20436v1, Section 2, before Proposition 2.1 (V₀ is centrally symmetric and convex, with diam V₀ = 2R, R the covering radius)"
+      lean: "UpperBoundsChromaticNumbers.voronoiCell_neg_mem, UpperBoundsChromaticNumbers.voronoiCell_convex, UpperBoundsChromaticNumbers.diam_voronoiCell_eq_two_mul_coveringRadius"
       module: "UpperBoundsChromaticNumbers.Lemmas.LatticeBasic"
       status: "proved"
-      note: "A supporting theorem, for full-rank lattices. It is not among the compared theorems."
-    - source: "arXiv:2609.20436v1, Section 2, before Proposition 2.1 (for the coset coloring, the open interval (diam V₀, D(Γ)) is free of same-colored distances)"
+      note: "Supporting theorems, not among the compared theorems. Central symmetry and convexity are proved for every additive subgroup, and diam V₀ = 2R for full-rank lattices."
+    - source: "arXiv:2609.20436v1, Section 2, before Proposition 2.1 (V₀ is a polytope; two points of one color lie in one cell or in cells whose centers differ by some v ∈ Γ ∖ {0}; for the coset coloring, the open interval (diam V₀, D(Γ)) is free of same-colored distances)"
       lean: "none"
       module: "none"
       status: "not formalized"
-      note: "No declaration states it. prop_width_criterion states the chromatic consequence, the bounds on χ(ℝⁿ, [1, ℓ]) and χ(ℝⁿ), and not the statement about the coset coloring itself."
+      note: "No declaration states these. prop_width_criterion states the chromatic consequence, the bounds on χ(ℝⁿ, [1, ℓ]) and χ(ℝⁿ), and not the statements about the coset coloring itself; its proof argues about the two kinds of same-colored pairs without stating that as a declaration."
     - source: "arXiv:2609.20436v1, Proposition 2.1 (prop:crit)"
       lean: "UpperBoundsChromaticNumbers.prop_width_criterion"
       module: "Challenge"
@@ -282,11 +296,11 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "Midpoint identity D(v) = 2 dist(v/2, V₀) proved for every additive subgroup Λ ⊂ ℝⁿ."
-    - source: "arXiv:2609.20436v1, Section 2, after Lemma 2.2 (D(v) ≥ ‖v‖ − diam V₀)"
-      lean: "UpperBoundsChromaticNumbers.norm_sub_diam_le_cellDist"
+    - source: "arXiv:2609.20436v1, Section 2, after Lemma 2.2 (V₀ lies in the ball of radius R, and D(v) ≥ ‖v‖ − diam V₀)"
+      lean: "UpperBoundsChromaticNumbers.norm_le_coveringRadius, UpperBoundsChromaticNumbers.norm_sub_diam_le_cellDist"
       module: "UpperBoundsChromaticNumbers.Lemmas.LatticeBasic"
       status: "proved"
-      note: "A supporting theorem, for full-rank lattices. It is not among the compared theorems."
+      note: "Supporting theorems, for full-rank lattices. They are not among the compared theorems."
     - source: "arXiv:2609.20436v1, Section 2, after Lemma 2.2 (search window (eq:window): D(v) ≥ ℓ diam V₀ can fail only for ‖v‖ < (1 + ℓ) diam V₀ = 2(1 + ℓ)R, a complete search bound)"
       lean: "none"
       module: "none"
@@ -302,16 +316,31 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "Exhibits a full-rank lattice pair in ℝ⁴ of index 43 and width > 1.00411, proving χ(ℝ⁴, [1, ℓ]) ≤ 43 for all 1 ≤ ℓ ≤ 1.00411 and χ(ℝ⁴) ≤ 43."
-    - source: "arXiv:2609.20436v1, Section 3.1 prose claims (an S-invariant lattice as a ℤ[ω]-module of rank 2, with the S-invariant forms the real parts of Hermitian forms; Eisenstein Gram form (4); the index of an S-invariant sublattice being the norm of an ideal of ℤ[ω], 43 = N(7 + ω), λ₁(Λ⋆)² = 1, exact diam² V₀, D(Γ⋆)² and width d, the minimum of D² attained on three pairs ±v in one orbit of Aut(Λ⋆) ≅ ℤ/6, second supporting-direction bound, f-vector, 88 submodules, and optimality over 81,400 index-43 sublattices)"
+    - source: "arXiv:2609.20436v1, Abstract and Section 1 (the bound in ℝ⁴ comes from an explicit rational lattice, an Eisenstein lattice), with its data in Section 3.1: Λ⋆ = ℤ⁴ with the form (eq:gram43) and Γ⋆ generated by the rows of T (eq:hnf43)"
+      lean: "UpperBoundsChromaticNumbers.thm_dim4_43"
+      module: "Challenge"
+      status: "partial"
+      note: "The compared theorem states that a full-rank lattice pair of index 43 and width > 1.00411 exists, and does not say which. Its proof builds the pair from the integer matrices d4_G (200000 Q) and d4_B in the certificate module; no declaration states that the paper's (Λ⋆, Γ⋆) has this index and width. Divergence 3."
+    - source: "arXiv:2609.20436v1, Section 3.1, (eq:hnf43) (det T = 43 for the displayed matrix T)"
+      lean: "UpperBoundsChromaticNumbers.d4_hT_det"
+      module: "UpperBoundsChromaticNumbers.Lemmas.Cert.Dim4Cert"
+      status: "proved"
+      note: "A private theorem in the generated certificate module, about the matrix d4_T, which is the displayed T. It is not among the compared theorems, and being private it is reached only inside that module."
+    - source: "arXiv:2609.20436v1, Section 3.1 prose claims (an S-invariant lattice as a ℤ[ω]-module of rank 2, with the S-invariant forms the real parts of Hermitian forms; Eisenstein Gram form (4); the index of an S-invariant sublattice being the norm of an ideal of ℤ[ω], 43 = N(7 + ω), 200000 Q ∈ Mat₄(ℤ), λ₁(Λ⋆)² = 1, exact diam² V₀, D(Γ⋆)² and width d, the minimum of D² attained on three pairs ±v in one orbit of Aut(Λ⋆) ≅ ℤ/6, second supporting-direction bound, f-vector, 88 submodules, and optimality over 81,400 index-43 sublattices)"
       lean: "none"
       module: "none"
       status: "not formalized"
-      note: "No compared theorem states these. Inside the proof of thm_dim4_43 we prove the rational upper bound on diam² V₀ and lower bound on D(Γ⋆)² sufficient for Theorem 3.1, leaving out the Hermitian form formula (4), the exact equalities (λ₁(Λ⋆)² = 1 among them), second supporting-direction bound, f-vector counts, and the exhaustive scan of 81,400 sublattices."
+      note: "No compared theorem states these. Inside the proof of thm_dim4_43 we prove the rational upper bound on diam² V₀ and lower bound on D(Γ⋆)² sufficient for Theorem 3.1, leaving out the Hermitian form formula (4), the integrality of 200000 Q as a statement about Q (the proof starts from the integer matrix), the exact equalities (λ₁(Λ⋆)² = 1 among them), second supporting-direction bound, f-vector counts, and the exhaustive scan of 81,400 sublattices."
     - source: "arXiv:2609.20436v1, Theorem 1.1 / Table 1 (n = 5) and Theorem 3.2 (thm:132)"
       lean: "UpperBoundsChromaticNumbers.thm_dim5_132"
       module: "Challenge"
       status: "proved"
       note: "Exhibits a full-rank lattice pair in ℝ⁵ of index 132 and width > 101/100, proving χ(ℝ⁵, [1, ℓ]) ≤ 132 for all 1 ≤ ℓ ≤ 101/100 and χ(ℝ⁵) ≤ 132."
+    - source: "arXiv:2609.20436v1, Abstract and Section 1 (the bound in ℝ⁵ comes from an explicit rational lattice, a lattice in general position), with its data in Section 3.2: Λ = ℤ⁵ with the displayed form Q and Γ = ker φ"
+      lean: "UpperBoundsChromaticNumbers.thm_dim5_132"
+      module: "Challenge"
+      status: "partial"
+      note: "The compared theorem states that a full-rank lattice pair of index 132 and width > 101/100 exists, and does not say which. Its proof builds the pair from the integer matrices d5_G (100000 Q) and d5_B in the certificate module; no declaration states that the paper's (Λ, ker φ) has this index and width, or that the sublattice used is ker φ. Divergence 3."
     - source: "arXiv:2609.20436v1, Section 3.2 prose claims (the displayed leading principal minors, which are those of the integer matrix 100000 Q; Γ = ker φ for the surjective φ, which combines characters mod 11, 3 and 4; exact R², D_min², 62 facets, 720 vertices, Smith form)"
       lean: "none"
       module: "none"
@@ -327,12 +356,12 @@ alignment:
       module: "none"
       status: "not formalized"
       note: "Left out for size: its 7D Voronoi cell has 30,368 vertices (15,184 antipodal pairs, 1,600 non-simple)."
-    - source: "arXiv:2609.20436v1, Section 3.3 prose claim (alternative 64-piece 6D refinement bound diam² V₀ < 7)"
+    - source: "arXiv:2609.20436v1, Section 3.3 prose claim (a second route to diam² V₀ < 7: on the common refinement of two shifted Voronoi partitions of the six-dimensional base, 167 pieces of which 103 are provably empty, the covering radius is bounded by the maximum of an explicit convex quadratic, 103310189182571717/59047277850000000 < 7/4)"
       lean: "none"
       module: "none"
       status: "not formalized"
-      note: "Left out for size: the 64 nonempty 6D refinement pieces are not formalized."
-    - source: "arXiv:2609.20436v1, Section 3.4 prose claims before Theorem 3.4 (A a Gram matrix of E₈ with det A = 1, |det C| = 7203 = 3·7⁴, Smith form diag(1,1,1,1,1,7,7,7,21) of C, and the a priori bound diam² V₀ ≤ 6 + t² giving only R² ≤ 1.8306 > 7/4)"
+      note: "Left out for size with Theorem 3.3: neither the refinement, its 64 remaining pieces, nor the maximum is formalized."
+    - source: "arXiv:2609.20436v1, Section 3.4 prose claims before Theorem 3.4 (the lamination over E₈/2401 with Γ' = (3+ω)E₈, m = 3 and t² = 8264707/6250000; A a Gram matrix of E₈ with det A = 1, |det C| = 7203 = 3·7⁴, Smith form diag(1,1,1,1,1,7,7,7,21) of C, and the a priori bound diam² V₀ ≤ 6 + t² giving only R² ≤ 1.8306 > 7/4)"
       lean: "none"
       module: "none"
       status: "not formalized"
@@ -347,6 +376,11 @@ alignment:
       module: "none"
       status: "not formalized"
       note: "Rests on Theorem 3.4, which is not formalized. cor_dim9_9604 states the bound 9604 for 1 ≤ ℓ < √(63/61) and nothing about 7203."
+    - source: "arXiv:2609.20436v1, Section 4, opening (H₁, the Voronoi cell of ℤ[ω], is the regular hexagon with facets at distance 1/2 and vertices at distance 1/√3 from the origin)"
+      lean: "UpperBoundsChromaticNumbers.hexCell_mem_iff, UpperBoundsChromaticNumbers.hexCell_norm_sq_le"
+      module: "UpperBoundsChromaticNumbers.Lemmas.Eisenstein"
+      status: "partial"
+      note: "Private supporting lemmas, not among the compared theorems: z ∈ H₁ exactly when |Re z| ≤ 1/2 and |Re z| + √3 |Im z| ≤ 1, and |z|² ≤ 1/3 on H₁. No declaration states that these inequalities cut out a regular hexagon, or that its vertices lie at distance exactly 1/√3."
     - source: "arXiv:2609.20436v1, Proposition 4.1 (prop:planar)"
       lean: "UpperBoundsChromaticNumbers.prop_planar_lower"
       module: "Challenge"
@@ -377,11 +411,11 @@ alignment:
       module: "none"
       status: "not formalized"
       note: "Left out at Gate 1: Mathlib lacks Λ₂₄ and K₁₂ and their covering radii."
-    - source: "arXiv:2609.20436v1, Section 4 after Corollary 4.5 (necessity and sufficiency of ρ ≤ √(7/3))"
+    - source: "arXiv:2609.20436v1, Section 4 after Corollary 4.5 (necessity and sufficiency of ρ ≤ √(7/3); the identity turns the horizontal floors D_min = √7 of Theorems 3.3 and 3.4 into theorems)"
       lean: "none"
       module: "none"
       status: "not formalized"
-      note: "Not stated as a separate declaration; follows directly from the width formula d(Λ, (3+ω)Λ) = √(7/3) / ρ(Λ) in thm_eisenstein_identity."
+      note: "The first is not stated as a separate declaration; it follows directly from the width formula d(Λ, (3+ω)Λ) = √(7/3) / ρ(Λ) in thm_eisenstein_identity. The floors D_min = √7 belong to the laminated constructions of Theorems 3.3 and 3.4, which are not formalized."
     - source: "arXiv:2609.20436v1, Proposition 4.6 (prop:product)"
       lean: "UpperBoundsChromaticNumbers.prop_product_rule"
       module: "Challenge"

@@ -23,8 +23,10 @@ inner products (`e = 1`), shell floor hypotheses at `(γ = 2, s* = 14)` on `(E�
 witness vector `v ∈ E₈` with `‖v‖² = 12` at `s = 1/4`. This confirms simultaneous satisfiability
 of the hypotheses of `prop_width_criterion`, `prop_planar_lower`, `prop_eisenstein_upper`,
 `thm_eisenstein_identity`, `prop_product_rule` (at `s = 1`), `lem_inradius`, `prop_shell_floor`,
-and `lem_radial_witness`, and instantiates `thm_e8_floor`'s inner hypotheses and Blichfeldt
-inequality at `E₈` and `(3 + ω) E₈` (without proving the universal `hBlichfeldt` hypothesis). -/
+and `lem_radial_witness`. For `thm_e8_floor` it verifies the inner sublattice and width hypotheses
+with `Γ = (3 + ω) E₈` (not with `Γ = E₈`), and checks Blichfeldt's inequality at `E₈` and, in the
+form `prop_shell_floor` takes it (`√(2⁸) = 2⁴`), at `Γ`. The universal hypothesis `hBlichfeldt` is
+not proved here. -/
 theorem main_result_hypotheses_satisfiable :
     ∃ ω : EuclideanSpace ℝ (Fin 8) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 8),
       IsEisensteinLattice E8Lattice ω ∧

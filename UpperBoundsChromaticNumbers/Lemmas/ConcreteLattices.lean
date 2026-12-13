@@ -11,8 +11,9 @@ public section
 # Concrete Eisenstein Lattices (`D₄`, `E₆*`, `E₈`) and `E₈` Index Floor
 
 Constructs the explicit Eisenstein isometries for `D₄`, `E₆*`, and `E₈`, proves
-`ρ = √2` directly in Lean for each, and proves Corollary 4.5, Theorem 5.4 (conditionally
-on Blichfeldt's theorem `γ₈ ≤ 2`, taken as a hypothesis), and
+`ρ = √2` directly in Lean for each, and proves Corollary 4.5 for these three lattices,
+Theorem 5.4 for sublattices of width at least `1` (conditionally on Blichfeldt's theorem
+`γ₈ ≤ 2`, taken as a hypothesis), and
 the non-vacuity sanity check `main_result_hypotheses_satisfiable_proof`.
 -/
 
