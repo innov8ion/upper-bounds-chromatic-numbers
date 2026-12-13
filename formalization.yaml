@@ -18,7 +18,7 @@ project:
     1 ≤ ℓ < √(217/214) (`thm_dim10_45619`, reported by the paper as the first bound in ℝ¹⁰ below
     3¹⁰) and χ(ℝ⁹, [1, ℓ]) ≤ 9604 for 1 ≤ ℓ < √(63/61) (`cor_dim9_9604`); and the inradius bound
     (`lem_inradius`), shell floor (`prop_shell_floor`, parameterized by a Hermite bound), radial
-    witness (`lem_radial_witness`), and the index floor [E₈ : Γ] ≥ 2401 for every full-rank
+    witness (`lem_radial_witness`, which assumes v ∈ Λ where the printed Lemma 5.3 does not), and the index floor [E₈ : Γ] ≥ 2401 for every full-rank
     sublattice Γ ≤ E₈ of width at least 1, attained at index 2401 (`thm_e8_floor`), conditional on
     Blichfeldt's theorem γ₈ ≤ 2 as an explicit hypothesis. Omitted from this
     formalization are the 7- and 9-dimensional lamination certificates (χ(ℝ⁷) ≤ 1029 and
@@ -276,7 +276,7 @@ alignment:
       lean: "none"
       module: "none"
       status: "not formalized"
-      note: "We prove the rational upper bound on diam² V₀ and lower bound on D(Γ⋆)² sufficient for Theorem 3.1, leaving out the Hermitian form formula (4), the exact equalities (λ₁(Λ⋆)² = 1 among them), second supporting-direction bound, f-vector counts, and the exhaustive scan of 81,400 sublattices."
+      note: "No compared theorem states these. Inside the proof of thm_dim4_43 we prove the rational upper bound on diam² V₀ and lower bound on D(Γ⋆)² sufficient for Theorem 3.1, leaving out the Hermitian form formula (4), the exact equalities (λ₁(Λ⋆)² = 1 among them), second supporting-direction bound, f-vector counts, and the exhaustive scan of 81,400 sublattices."
     - source: "arXiv:2609.20436v1, Theorem 1.1 / Table 1 (n = 5) and Theorem 3.2 (thm:132)"
       lean: "UpperBoundsChromaticNumbers.thm_dim5_132"
       module: "Challenge"
@@ -286,7 +286,7 @@ alignment:
       lean: "none"
       module: "none"
       status: "not formalized"
-      note: "We prove the rational bounds sufficient for Theorem 3.2 and index 132 without formalizing exact R² and D_min² equalities or Smith normal form."
+      note: "No compared theorem states these. Inside the proof of thm_dim5_132 we prove the rational bounds sufficient for Theorem 3.2 and index 132 without formalizing exact R² and D_min² equalities or Smith normal form."
     - source: "arXiv:2609.20436v1, Section 3.3 prose claims (lamination index [Λ : Γ] = [Λ' : Γ'] m, squared diameter bound diam² V₀(Λ) ≤ diam² V₀(Λ') + t², horizontal cell-distance non-decrease, and the data of the 7-dimensional construction: λ₁² = 3 for the Gram matrix ¾M of E₆*, det C = 1029)"
       lean: "none"
       module: "none"
