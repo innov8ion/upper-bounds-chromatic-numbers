@@ -9,7 +9,9 @@ public section
 # Foundational Lattice & Voronoi Geometry Lemmas (Sections 2 and 5)
 
 Core properties of full-rank lattices, Voronoi cells, covering radius, shortest vectors,
-and proofs of Proposition 2.1, Lemma 2.2, Lemma 5.1, Proposition 5.2, and Lemma 5.3.
+and proofs of Proposition 2.1, Lemma 2.2, Lemma 5.1, Proposition 5.2 (for sublattices of
+width at least `1`, conditionally on an explicit Hermite inequality `hHermite`), and Lemma 5.3
+(adapted: it assumes `v ∈ Λ`, which the printed lemma omits).
 -/
 
 namespace UpperBoundsChromaticNumbers

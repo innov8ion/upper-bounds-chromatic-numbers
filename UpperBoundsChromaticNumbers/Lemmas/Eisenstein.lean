@@ -9,8 +9,10 @@ public section
 /-!
 # Eisenstein Lattices and the Eisenstein Identity (Section 4)
 
-Proves the hexagonal Voronoi cell geometry (`hexCell`, `hexDist`), Proposition 4.1,
-Proposition 4.3 (directly, without the general Lemma 4.2), the index formula
+For the hexagonal cell `hexCell`, proves its defining inequalities and the bound
+`|z|² ≤ 1/3` on it (private lemmas), and the value of `hexDist` at `(3 + ω)/2`, `(5 + 2ω)/2`
+and `m/2` for `m ≥ 2`; it does not prove that the cell is a regular hexagon. Proves
+Proposition 4.1, Proposition 4.3 (directly, without the general Lemma 4.2), the index formula
 `[Λ : αΛ] = |α|ⁿ` for `α ≠ 0`, and Theorem 4.4.
 -/
 

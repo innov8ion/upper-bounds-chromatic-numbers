@@ -11,8 +11,9 @@ public section
 /-!
 # Orthogonal Product Rule and Analytic Bounds in `ℝ¹⁰` and `ℝ⁹`
 
-Proves Proposition 4.6 (`prop_product_rule`), Theorem 4.7 (`thm_dim10_45619`),
-and Corollary 4.8 (`cor_dim9_9604`).
+Proves Proposition 4.6 (`prop_product_rule`), the `ℝ¹⁰` case of Theorem 4.7
+(`thm_dim10_45619`), and the `ℝ⁹` case of Corollary 4.8 (`cor_dim9_9604`). The `ℝ²⁶` and
+`ℝ²⁵` cases of these two, which rest on the Leech lattice, are not formalized.
 -/
 
 namespace UpperBoundsChromaticNumbers
