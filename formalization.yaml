@@ -112,7 +112,7 @@ status:
     R²/D_min² equalities in Sections 3.1–3.2; the Leech lattice Λ₂₄ and Coxeter–Todd lattice K₁₂
     cases of Corollary 4.5, Theorem 4.7 (ℝ²⁶), Corollary 4.8 (ℝ²⁵); the Section 4 remarks on
     necessity/sufficiency of ρ ≤ √(7/3), the 3-color block failure and the width a last block needs; the Section 5 remark on
-    admissibility of s* = (diam V₀ + λ₁)²; and the Section 5 remarks on bcc, E₆*, and Λ₂₄ index
+    admissibility of s* = (diam V₀ + λ₁)² and the rule for advancing it; and the Section 5 remarks on bcc, E₆*, and Λ₂₄ index
     floors.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -190,8 +190,9 @@ fidelity:
     10. Corollary 4.8 (cor_dim9_9604) additionally states ChromaticLe 9 9604 (the ℓ = 1 case),
     which Corollary 4.8 in the paper does not explicitly state.
     11. Lemma 2.2 (lem_midpoint) is stated for every additive subgroup Λ and every vector v
-    (without requiring IsFullLattice or 0 < n), and Lemma 5.1 (lem_inradius) holds for every vector v
-    with minNorm Λ ≤ ‖v‖; both are strictly more general than the paper's statements. Lemma 5.3
+    (without requiring IsFullLattice or 0 < n), which is strictly more general than the paper's
+    statement. Lemma 5.1 (lem_inradius) is stated as printed, for every vector v with
+    minNorm Λ ≤ ‖v‖. Lemma 5.3
     (lem_radial_witness) quantifies over real s ∈ (0, 1/2) rather than restricting to ℚ, and it
     states two hypotheses that the printed statement leaves out: a positive natural denominator e,
     and v ∈ Λ, which the paper's proof uses when it takes ⟨v, u⟩ to be a multiple of 1/e. The second
@@ -215,7 +216,17 @@ review:
     After rewriting the proof fields of D4Lattice and E8Lattice identically in Challenge.lean and
     UpperBoundsChromaticNumbers/Defs.lean to eliminate module-private matchers, round 3 returned
     PASS by Claude Fable 5.2, a different model family from the model that drafted the statements,
-    with no blocking issues. Not human peer review.
+    with no blocking issues. On 13 December 2026 the doc comment of
+    main_result_hypotheses_satisfiable and several descriptions in this file and the README were
+    reworded by Claude Fable 5.2; no statement changed, and Challenge.lean and comparator.json are
+    as audited in round 3. The same day three further read-only statement audits were run by
+    GPT-6 (Codex), a third model family, each in a fresh context. They read Challenge.lean with one
+    doc comment reworded, a change that was not kept; its statements are those of the pinned file.
+    None found a Lean statement false, vacuous or weaker than the paper. Each returned FAIL on the
+    results table, for prose claims of the paper that had no row (four, then three, then two); all
+    are now rows marked not formalized. The second also found that lem_radial_witness states
+    v ∈ Λ, which the printed Lemma 5.3 omits, so that row is adapted. No audit was run after the
+    last additions, so none has confirmed that the table is complete. Not human peer review.
 
 alignment:
   namespace: "UpperBoundsChromaticNumbers"
@@ -230,7 +241,7 @@ alignment:
       lean: "none"
       module: "none"
       status: "not formalized"
-      note: "No compared theorem states the monotonicity in ℓ or the identification of χ(ℝⁿ) with the ℓ = 1 case. The theorems that bound an interval chromatic number state the bound on χ(ℝⁿ) as a separate conjunct (ChromaticLe)."
+      note: "No compared theorem states the monotonicity in ℓ or the identification of χ(ℝⁿ) with the ℓ = 1 case. Where a compared theorem also bounds χ(ℝⁿ), it states that bound as a separate conjunct (ChromaticLe); cor_exact_widths_D4_E6Dual_E8 and prop_product_rule bound the interval version only."
     - source: "arXiv:2609.20436v1, Section 2, before Proposition 2.1 (diam V₀ = 2R with R the covering radius; for the coset coloring, the open interval (diam V₀, D(Γ)) is free of same-colored distances)"
       lean: "none"
       module: "none"
@@ -261,7 +272,7 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "Exhibits a full-rank lattice pair in ℝ⁴ of index 43 and width > 1.00411, proving χ(ℝ⁴, [1, ℓ]) ≤ 43 for all 1 ≤ ℓ ≤ 1.00411 and χ(ℝ⁴) ≤ 43."
-    - source: "arXiv:2609.20436v1, Section 3.1 prose claims (Eisenstein Gram form (4), 43 = N(7 + ω), λ₁(Λ⋆)² = 1, exact diam² V₀, D(Γ⋆)² and width d, second supporting-direction bound, f-vector, 88 submodules, and optimality over 81,400 index-43 sublattices)"
+    - source: "arXiv:2609.20436v1, Section 3.1 prose claims (Eisenstein Gram form (4), the index of an S-invariant sublattice being the norm of an ideal of ℤ[ω], 43 = N(7 + ω), λ₁(Λ⋆)² = 1, exact diam² V₀, D(Γ⋆)² and width d, second supporting-direction bound, f-vector, 88 submodules, and optimality over 81,400 index-43 sublattices)"
       lean: "none"
       module: "none"
       status: "not formalized"
@@ -376,11 +387,11 @@ alignment:
       module: "Challenge"
       status: "conditional"
       note: "Conditional on explicit Hermite-inequality hypothesis hHermite (minNorm Γ ^ n ≤ √(γ^n) * covolume Γ) rather than defining γₙ and proving Hermite's theorem; also adapts properness to 1 ≤ coloringWidth Λ Γ."
-    - source: "arXiv:2609.20436v1, Section 5 after Proposition 5.2 (admissibility of s* = (diam V₀ + λ₁)²)"
+    - source: "arXiv:2609.20436v1, Section 5 after Proposition 5.2 (admissibility of s* = (diam V₀ + λ₁)², and the rule that s* advances to the next shell whenever the first shell above the threshold is forbidden entirely)"
       lean: "none"
       module: "none"
       status: "not formalized"
-      note: "Not stated as a separate declaration; follows directly from lem_inradius."
+      note: "Neither is stated as a declaration. The first follows directly from lem_inradius. The advancing rule is not stated in general: prop_shell_floor takes s* and its shell hypothesis hShell as given."
     - source: "arXiv:2609.20436v1, Lemma 5.3 (lem:radial)"
       lean: "UpperBoundsChromaticNumbers.lem_radial_witness"
       module: "Challenge"

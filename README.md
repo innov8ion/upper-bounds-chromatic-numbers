@@ -95,7 +95,7 @@ The complete result-by-result inventory is recorded in `alignment.statements` in
   (omitted for size: the 7D and 9D Voronoi cells have $30{,}368$ and $1{,}654{,}230$ vertices).
 - **Proposition 2.3** as a standalone meta-protocol statement (Theorems 3.1 and 3.2 are proved via a
   self-contained 1-skeleton normal-cone closure and supporting-vector soundness theorem in Lean).
-- **Section 3.1–3.2 auxiliary remarks** (Hermitian form formula (4), $\lambda_1(\Lambda_\star)^2 = 1$, exact $R^2$/$D_{\min}^2$
+- **Section 3.1–3.2 auxiliary remarks** (Hermitian form formula (4), the ideal-norm index of invariant sublattices, $\lambda_1(\Lambda_\star)^2 = 1$, exact $R^2$/$D_{\min}^2$
   equalities, second supporting-direction bound, $f$-vectors, Smith form, and the scan over
   $81{,}400$ index-$43$ sublattices).
 - **Leech lattice $\Lambda_{24}$ and Coxeter–Todd lattice $K_{12}$ cases** of Corollary 4.5,
@@ -104,7 +104,7 @@ The complete result-by-result inventory is recorded in `alignment.statements` in
 - **Minor prose remarks** in Sections 1, 2, 4 and 5 (equation (1); $\operatorname{diam} V_0 = 2R$ and the
   free interval of the coset coloring; the search window after Lemma 2.2; the width a last block needs;
   necessity/sufficiency of $\rho \le \sqrt{7/3}$,
-  the 3-color block failure $6/7 + 1/4 > 1$, and admissibility of $s^* = (\operatorname{diam} V_0 + \lambda_1)^2$).
+  the 3-color block failure $6/7 + 1/4 > 1$, and admissibility of $s^* = (\operatorname{diam} V_0 + \lambda_1)^2$ with the rule for advancing it).
 
 ## How to Verify
 
