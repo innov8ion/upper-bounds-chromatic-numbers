@@ -89,17 +89,20 @@ The complete result-by-result inventory is recorded in `alignment.statements` in
 [`formalization.yaml`](formalization.yaml). The omitted items are:
 
 - **Theorems 3.3 and 3.4** ($\chi(\mathbb{R}^7, [1, 103/100]) \le 1029$ and $\chi(\mathbb{R}^9) \le 7203$),
-  the Section 3.3 general lamination prose bounds, and the 64-piece 6D refinement bound
+  the Section 3.3 general lamination prose bounds, the 64-piece 6D refinement bound, the
+  Section 3.4 data (Smith form of $C$, the a priori diameter bound), and the remark that $7203$
+  supersedes $9604$
   (omitted for size: the 7D and 9D Voronoi cells have $30{,}368$ and $1{,}654{,}230$ vertices).
 - **Proposition 2.3** as a standalone meta-protocol statement (Theorems 3.1 and 3.2 are proved via a
   self-contained 1-skeleton normal-cone closure and supporting-vector soundness theorem in Lean).
-- **Section 3.1–3.2 auxiliary remarks** (Hermitian form formula (4), exact $R^2$/$D_{\min}^2$
+- **Section 3.1–3.2 auxiliary remarks** (Hermitian form formula (4), $\lambda_1(\Lambda_\star)^2 = 1$, exact $R^2$/$D_{\min}^2$
   equalities, second supporting-direction bound, $f$-vectors, Smith form, and the scan over
   $81{,}400$ index-$43$ sublattices).
 - **Leech lattice $\Lambda_{24}$ and Coxeter–Todd lattice $K_{12}$ cases** of Corollary 4.5,
   Theorem 4.7 ($\mathbb{R}^{26}$), Corollary 4.8 ($\mathbb{R}^{25}$), and the Section 5 remarks
   on $\mathrm{bcc}$, $E_6^*$, and $\Lambda_{24}$ index floors.
-- **Minor prose remarks** in Sections 4 and 5 (necessity/sufficiency of $\rho \le \sqrt{7/3}$,
+- **Minor prose remarks** in Sections 2, 4 and 5 (the search window after Lemma 2.2,
+  necessity/sufficiency of $\rho \le \sqrt{7/3}$,
   the 3-color block failure $6/7 + 1/4 > 1$, and admissibility of $s^* = (\operatorname{diam} V_0 + \lambda_1)^2$).
 
 ## How to Verify

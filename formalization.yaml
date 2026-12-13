@@ -180,13 +180,17 @@ fidelity:
     positive rescaling is asserted explicitly.
     9. In Theorem 4.4 (thm_eisenstein_identity), |α|ⁿ is written as (a ^ 2 - a * b + b ^ 2).natAbs
     ^ (n / 2); the natural-number division n / 2 is exact because an Eisenstein structure
-    (ω² + ω + I = 0 on ℝⁿ) forces n to be even.
+    (ω² + ω + I = 0 on ℝⁿ) forces n to be even. The index formula is stated for α ≠ 0
+    (a ≠ 0 ∨ b ≠ 0), as Theorem 4.4 is; the sentence that opens Section 4 gives [Λ : αΛ] = |α|ⁿ for
+    α ∈ ℤ[ω] without that restriction.
     10. Corollary 4.8 (cor_dim9_9604) additionally states ChromaticLe 9 9604 (the ℓ = 1 case),
     which Corollary 4.8 in the paper does not explicitly state.
     11. Lemma 2.2 (lem_midpoint) is stated for every additive subgroup Λ and every vector v
-    (without requiring IsFullLattice or 0 < n), Lemma 5.1 (lem_inradius) holds for every vector v
-    with minNorm Λ ≤ ‖v‖, and Lemma 5.3 (lem_radial_witness) quantifies over real s ∈ (0, 1/2)
-    rather than restricting to ℚ (all strictly more general than the paper's statements).
+    (without requiring IsFullLattice or 0 < n), and Lemma 5.1 (lem_inradius) holds for every vector v
+    with minNorm Λ ≤ ‖v‖; both are strictly more general than the paper's statements. Lemma 5.3
+    (lem_radial_witness) quantifies over real s ∈ (0, 1/2) rather than restricting to ℚ, and it
+    states two hypotheses that the printed statement leaves implicit: v ∈ Λ, which the paper's proof
+    uses when it takes ⟨v, u⟩ to be a multiple of 1/e, and a positive natural denominator e.
 
 review:
   status: "self-assessed"
@@ -225,6 +229,11 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "Midpoint identity D(v) = 2 dist(v/2, V₀) proved for every additive subgroup Λ ⊂ ℝⁿ."
+    - source: "arXiv:2609.20436v1, Section 2, after Lemma 2.2 (search window (eq:window): D(v) ≥ ‖v‖ − diam V₀, so D(v) ≥ ℓ diam V₀ can fail only for ‖v‖ < (1 + ℓ) diam V₀ = 2(1 + ℓ)R)"
+      lean: "none"
+      module: "none"
+      status: "not formalized"
+      note: "No compared theorem states it. The inequality ‖v‖ − diam V₀ ≤ D(v) is proved for full-rank lattices as an internal lemma (norm_sub_diam_le_cellDist in UpperBoundsChromaticNumbers/Lemmas/LatticeBasic.lean); the window and its use as a complete search bound belong to the certificate protocol of Proposition 2.3, which is not formalized."
     - source: "arXiv:2609.20436v1, Proposition 2.3 (prop:protocol)"
       lean: "none"
       module: "none"
@@ -235,11 +244,11 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "Exhibits a full-rank lattice pair in ℝ⁴ of index 43 and width > 1.00411, proving χ(ℝ⁴, [1, ℓ]) ≤ 43 for all 1 ≤ ℓ ≤ 1.00411 and χ(ℝ⁴) ≤ 43."
-    - source: "arXiv:2609.20436v1, Section 3.1 prose claims (Eisenstein Gram form (4), exact diam² V₀, D(Γ⋆)², second supporting-direction bound, f-vector, 88 submodules, and optimality over 81,400 index-43 sublattices)"
+    - source: "arXiv:2609.20436v1, Section 3.1 prose claims (Eisenstein Gram form (4), 43 = N(7 + ω), λ₁(Λ⋆)² = 1, exact diam² V₀, D(Γ⋆)² and width d, second supporting-direction bound, f-vector, 88 submodules, and optimality over 81,400 index-43 sublattices)"
       lean: "none"
       module: "none"
       status: "not formalized"
-      note: "We prove the rational upper bound on diam² V₀ and lower bound on D(Γ⋆)² sufficient for Theorem 3.1, leaving out the Hermitian form formula (4), exact equalities, second supporting-direction bound, f-vector counts, and the exhaustive scan of 81,400 sublattices."
+      note: "We prove the rational upper bound on diam² V₀ and lower bound on D(Γ⋆)² sufficient for Theorem 3.1, leaving out the Hermitian form formula (4), the exact equalities (λ₁(Λ⋆)² = 1 among them), second supporting-direction bound, f-vector counts, and the exhaustive scan of 81,400 sublattices."
     - source: "arXiv:2609.20436v1, Theorem 1.1 / Table 1 (n = 5) and Theorem 3.2 (thm:132)"
       lean: "UpperBoundsChromaticNumbers.thm_dim5_132"
       module: "Challenge"
@@ -265,11 +274,21 @@ alignment:
       module: "none"
       status: "not formalized"
       note: "Left out for size: the 64 nonempty 6D refinement pieces are not formalized."
+    - source: "arXiv:2609.20436v1, Section 3.4 prose claims before Theorem 3.4 (|det C| = 7203 = 3·7⁴, Smith form diag(1,1,1,1,1,7,7,7,21) of C, and the a priori bound diam² V₀ ≤ 6 + t² giving only R² ≤ 1.8306 > 7/4)"
+      lean: "none"
+      module: "none"
+      status: "not formalized"
+      note: "Data of the 9-dimensional lamination certificate, left out for size with Theorem 3.4."
     - source: "arXiv:2609.20436v1, Theorem 1.1 / Table 1 (n = 9) and Theorem 3.4 (thm:7203)"
       lean: "none"
       module: "none"
       status: "not formalized"
       note: "Left out for size: its 9D Voronoi cell has 1,654,230 vertices."
+    - source: "arXiv:2609.20436v1, Section 3.4, after the proof of Theorem 3.4 (7203 supersedes the bound 9604 of Corollary 4.8 in both parameters: fewer colors and a wider interval, 1.0166… against √(63/61) = 1.0162…)"
+      lean: "none"
+      module: "none"
+      status: "not formalized"
+      note: "Rests on Theorem 3.4, which is not formalized. cor_dim9_9604 states the bound 9604 for 1 ≤ ℓ < √(63/61) and nothing about 7203."
     - source: "arXiv:2609.20436v1, Proposition 4.1 (prop:planar)"
       lean: "UpperBoundsChromaticNumbers.prop_planar_lower"
       module: "Challenge"
