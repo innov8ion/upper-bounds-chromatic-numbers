@@ -48,7 +48,7 @@ sources:
       rational-certificate bounds in ℝ⁴ and ℝ⁵ (Theorems 3.1 and 3.2), the Eisenstein identity,
       product rule, exact widths on D₄, E₆*, and E₈, and analytic bounds in ℝ¹⁰ and ℝ⁹ (Section 4),
       and the shell floor and E₈ index floor (Section 5; the paper's proof of Theorem 5.4 cites
-      Blichfeldt's theorem γ₈ = 2, which the Lean statement takes as a hypothesis). Theorems 3.3 and 3.4 (ℝ⁷ and ℝ⁹ lamination certificates) and
+      Blichfeldt's theorem γ₈ = 2; the Lean statement takes the half it uses, γ₈ ≤ 2, as a hypothesis). Theorems 3.3 and 3.4 (ℝ⁷ and ℝ⁹ lamination certificates) and
       the Λ₂₄ and K₁₂ instantiations are not formalized.
     license: "unknown"
     author_endorsement: "not-contacted"
