@@ -150,7 +150,7 @@ theorem polytope_norm_le_of_one_skeleton_closure {n : ℕ}
     linarith
 
 /-- Supporting-vector Cauchy–Schwarz lower bound on `cellDist Λ v`:
-if `u = ∑ cⱼ bⱼ` (`cⱼ ≥ 0`, `bⱼ ∈ Λ`), `h = ∑ cⱼ ‖bⱼ‖²`, and `Δ = ⟨v, u⟩ - h > 0`,
+if `u = ∑ cⱼ bⱼ` (`cⱼ ≥ 0`, `bⱼ ∈ Λ`), `h = ∑ cⱼ ‖bⱼ‖²`, and `Δ = ⟨v, u⟩ - h ≥ 0`,
 then `cellDist Λ v ^ 2 * ‖u‖ ^ 2 ≥ Δ ^ 2`. -/
 theorem cellDist_sq_mul_ge_of_supporting_vec {n : ℕ}
     (Λ : AddSubgroup (EuclideanSpace ℝ (Fin n)))
@@ -336,7 +336,8 @@ theorem exists_cholesky_embedding {n : ℕ}
     (LinearMap.injective_iff_surjective_of_finrank_eq_finrank (by simp)).mp hinj
   exact ⟨LinearEquiv.ofBijective L ⟨hinj, hsurj⟩, hinner⟩
 
-/-- Index of `Φ(B ℤⁿ)` inside `Φ(ℤⁿ)` equals `|det B|` when `det B ≠ 0`. -/
+/-- The image under `Φ` of the integer span of the rows of `B` has index `|det B|` in `Φ(ℤⁿ)`
+when `det B ≠ 0`. -/
 theorem relIndex_intMatrix_eq_natAbs_det {n : ℕ}
     (Φ : (Fin n → ℝ) ≃ₗ[ℝ] EuclideanSpace ℝ (Fin n))
     (B : Matrix (Fin n) (Fin n) ℤ) (hdet : B.det ≠ 0) :

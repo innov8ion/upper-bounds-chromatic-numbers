@@ -109,7 +109,8 @@ status:
     explicitly by (3+ω)E₈ in cor_exact_widths_D4_E6Dual_E8, conditional on Blichfeldt's theorem
     γ₈ ≤ 2 given as an explicit hypothesis). Proved as supporting theorems outside
     the comparison: central symmetry and convexity of V₀, diam V₀ = 2R, V₀ inside the ball of radius R and
-    D(v) ≥ ‖v‖ − diam V₀ (Section 2), and det T = 43 for the matrix T of Section 3.1 (a private theorem).
+    D(v) ≥ ‖v‖ − diam V₀ (Section 2), det T = 43 for the matrix T of Section 3.1 (a private theorem), and the
+    planar block of Section 1 and Theorem 4.7, of index 19 and width √31/2 (a private lemma).
     Formalized in part: the explicit lattices of Sections 3.1 and 3.2, which the proofs of thm_dim4_43
     and thm_dim5_132 use and their statements do not name; and the description of the hexagon H₁ of
     Section 4, by two private lemmas. Not formalized: equation (1)
@@ -149,9 +150,9 @@ automation:
       models: ["Claude Fable 5.2"]
       framework: "Claude Code"
       tool_setup: "Claude Code desktop session with the repository's local verification scripts"
-      prompting_notes: "Corrections to descriptive wording and the results table only (README.md, formalization.yaml, .zenodo.json, and comments in UpperBoundsChromaticNumbers/Basic.lean and four modules under Lemmas/); no statement or proof was changed"
+      prompting_notes: "Corrections to descriptive wording and the results table only (README.md, formalization.yaml, .zenodo.json, and comments in UpperBoundsChromaticNumbers/Basic.lean, UpperBoundsChromaticNumbers/Defs.lean and five modules under Lemmas/); no statement or proof was changed"
   spend_usd: "subscription-based"
-  notes: "Human owner directed scope, Gate 1 decisions, and verification; Antigravity agent authored statements, independent certificate generators, and Lean proofs. Claude Fable 5.2 in Claude Code later corrected descriptive wording and the results table in the README, the metadata, and comments in five modules, changing no statement or proof."
+  notes: "Human owner directed scope, Gate 1 decisions, and verification; Antigravity agent authored statements, independent certificate generators, and Lean proofs. Claude Fable 5.2 in Claude Code later corrected descriptive wording and the results table in the README, the metadata, and comments in seven modules, changing no statement or proof."
 
 fidelity:
   divergences: >-
@@ -185,7 +186,8 @@ fidelity:
     5. In Proposition 2.1, Proposition 4.1, Proposition 4.3, Theorem 4.4, Proposition 4.6, and
     Section 5, positive dimension hn : 0 < n (and 0 < s, 0 < ns i) and full-rank lattice hypotheses
     IsFullLattice (or IsEisensteinLattice) are stated explicitly to avoid degenerate empty-infimum
-    or 0/0 cases.
+    or 0/0 cases. Proposition 5.2 (prop_shell_floor) also states 0 < s* (hs), which the printed
+    proposition does not say separately.
     6. Not formalized, besides the Section 3.1–3.2 items of divergence 3, are equation (1) of Section 1, the Section 2 remarks on the polytope V₀,
     same-colored pairs, the free interval and the search window, Proposition 2.3, Theorems 3.3 and 3.4 (ℝ⁷ and ℝ⁹ lamination
     certificates), the Section 3.3 lamination prose bounds, the data of its 7-dimensional construction (λ₁² = 3 for
@@ -195,7 +197,7 @@ fidelity:
     general Lemma 4.2, that H₁ is a regular hexagon with vertices at distance 1/√3 (private lemmas
     prove its defining inequalities and |z|² ≤ 1/3 on it), the Section 4 remarks on ρ ≤ √(7/3), the floors D_min = √7, the 3-color block failure and the width a
     last block needs, and the Section 5 remarks on s* = (diam V₀ + λ₁)², advancing s*, and the bcc, E₆*, and Λ₂₄ index
-    floors. Eight supporting declarations outside Challenge.lean are proved and not compared;
+    floors. Nine supporting declarations outside Challenge.lean are proved and not compared;
     alignment.statements names them.
     7. Theorems 3.1 and 3.2 (thm_dim4_43 and thm_dim5_132) explicitly include the witnessing
     full-rank lattice pair (Λ, Γ) of index 43 (width > 1.00411) in ℝ⁴ and index 132
@@ -275,8 +277,15 @@ review:
     prop_shell_floor left out that it is stated for width at least 1; and the lists of omissions
     in the divergences and in .zenodo.json had fallen behind the table. These are corrected. It
     asked for no change of a row's status and found no fault in the eight supporting declarations
-    the table names; that last reading is not independent, since the same model drafted them. No
-    review has run since. Not human peer review.
+    the table names; that last reading is not independent, since the same model drafted them. A
+    third audit of the record alone, by GPT-6 (Codex), which drafted neither the statements nor the
+    record, then returned FAIL: the planar block of index 19, which the introduction gives and a
+    private lemma proves, had no row; the comment on the definition of an Eisenstein lattice in
+    Defs.lean said order 3 without excepting dimension 0; a comment in Lemmas/PolytopeClosure.lean
+    named the lattice of the columns of a matrix where the theorem is about its rows; and three
+    notes of the table left out conditions their statements have. These are corrected. It asked
+    for no change of a row's status and found no fault in the eight supporting declarations the
+    table then named. No review has run since. Not human peer review.
 
 alignment:
   namespace: "UpperBoundsChromaticNumbers"
@@ -287,11 +296,11 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "The first conjuncts of thm_dim4_43 and thm_dim5_132 exhibit the counterexample to ABPR's lattice-coloring optimality conjecture in ℝ⁴ and ℝ⁵: full-rank lattice pairs (Λ, Γ) of index 43 (width > 1.00411) in ℝ⁴ and index 132 (width > 101/100) in ℝ⁵."
-    - source: "arXiv:2609.20436v1, Section 1, equation (1) (χ(ℝⁿ) = χ(ℝⁿ, [1, 1]) ≤ χ(ℝⁿ, [1, ℓ]) for ℓ ≥ 1)"
+    - source: "arXiv:2609.20436v1, Section 1, equation (1) (χ(ℝⁿ) = χ(ℝⁿ, [1, 1]) ≤ χ(ℝⁿ, [1, ℓ]) for ℓ ≥ 1), and the cost 6/7 + 4/31 < 1 of the two blocks in ℝ¹⁰"
       lean: "none"
       module: "none"
       status: "not formalized"
-      note: "No declaration states the monotonicity in ℓ or the identification of χ(ℝⁿ) with the ℓ = 1 case. Where a compared theorem also bounds χ(ℝⁿ), it states that bound as a separate conjunct (ChromaticLe); cor_exact_widths_D4_E6Dual_E8 and prop_product_rule bound the interval version only."
+      note: "No declaration states the monotonicity in ℓ or the identification of χ(ℝⁿ) with the ℓ = 1 case. Where a compared theorem also bounds χ(ℝⁿ), it states that bound as a separate conjunct (ChromaticLe); cor_exact_widths_D4_E6Dual_E8 and prop_product_rule bound the interval version only. The cost inequality is shown inside the proof of thm_dim10_45619, as 214/217 < 1, and is not a declaration."
     - source: "arXiv:2609.20436v1, Section 2, before Proposition 2.1 (V₀ is centrally symmetric and convex, with diam V₀ = 2R, R the covering radius)"
       lean: "UpperBoundsChromaticNumbers.voronoiCell_neg_mem, UpperBoundsChromaticNumbers.voronoiCell_convex, UpperBoundsChromaticNumbers.diam_voronoiCell_eq_two_mul_coveringRadius"
       module: "UpperBoundsChromaticNumbers.Lemmas.LatticeBasic"
@@ -342,7 +351,7 @@ alignment:
       module: "UpperBoundsChromaticNumbers.Lemmas.Cert.Dim4Cert"
       status: "proved"
       note: "A private theorem in the generated certificate module, about the matrix d4_T, which is the displayed T. It is not among the compared theorems, and being private it is reached only inside that module."
-    - source: "arXiv:2609.20436v1, Section 3.1 prose claims (an S-invariant lattice as a ℤ[ω]-module of rank 2, with the S-invariant forms the real parts of Hermitian forms; Eisenstein Gram form (4); the index of an S-invariant sublattice being the norm of an ideal of ℤ[ω], 43 = N(7 + ω), 200000 Q ∈ Mat₄(ℤ), λ₁(Λ⋆)² = 1, exact diam² V₀, D(Γ⋆)² and width d, the minimum of D² attained on three pairs ±v in one orbit of Aut(Λ⋆) ≅ ℤ/6, second supporting-direction bound, f-vector, 88 submodules, and optimality over 81,400 index-43 sublattices)"
+    - source: "arXiv:2609.20436v1, Section 3.1 prose claims (an S-invariant lattice as a ℤ[ω]-module of rank 2, with the S-invariant forms the real parts of Hermitian forms; Eisenstein Gram form (4); an S-invariant sublattice being a ℤ[ω]-submodule, so that its index is the norm of an ideal of ℤ[ω], 43 = N(7 + ω), 200000 Q ∈ Mat₄(ℤ), λ₁(Λ⋆)² = 1, exact diam² V₀, D(Γ⋆)² and width d, the minimum of D² attained on three pairs ±v in one orbit of Aut(Λ⋆) ≅ ℤ/6, second supporting-direction bound, f-vector, 88 submodules, and optimality over 81,400 index-43 sublattices)"
       lean: "none"
       module: "none"
       status: "not formalized"
@@ -362,7 +371,7 @@ alignment:
       module: "none"
       status: "not formalized"
       note: "No declaration states these. Inside the proof of thm_dim5_132 we prove the rational bounds sufficient for Theorem 3.2 and index 132 without formalizing exact R² and D_min² equalities or Smith normal form."
-    - source: "arXiv:2609.20436v1, Section 3.3 prose claims (lamination index [Λ : Γ] = [Λ' : Γ'] m, squared diameter bound diam² V₀(Λ) ≤ diam² V₀(Λ') + t², horizontal cell-distance non-decrease, and the data of the 7-dimensional construction: λ₁² = 3 for the Gram matrix ¾M of E₆*, det C = 1029, with the three displayed blocks realizing the ideal of norm 7 in the complex coordinates of the base)"
+    - source: "arXiv:2609.20436v1, Section 3.3 prose claims (lamination index [Λ : Γ] = [Λ' : Γ'] m, squared diameter bound diam² V₀(Λ) ≤ diam² V₀(Λ') + t², horizontal cell-distance non-decrease, and the data of the 7-dimensional construction: the lamination over the base E₆*/343, Γ' = (3+ω)E₆*, with m = 3; λ₁² = 3 for the Gram matrix ¾M of E₆*, det C = 1029, with the three displayed blocks realizing the ideal of norm 7 in the complex coordinates of the base)"
       lean: "none"
       module: "none"
       status: "not formalized"
@@ -401,7 +410,7 @@ alignment:
       lean: "UpperBoundsChromaticNumbers.prop_planar_lower"
       module: "Challenge"
       status: "proved"
-      note: "Proves π_P(V₀) ⊆ H, dist(α w/2, V₀) ≥ ‖w‖ dist(α/2, H₁), and D((3+ω)Λ) ≥ √(7/3) λ₁(Λ)."
+      note: "For an Eisenstein lattice Λ of positive dimension, proves for every nonzero w ∈ Λ and every α ∈ ℤ[ω] that π_P(V₀) ⊆ H and dist(α w/2, V₀) ≥ ‖w‖ dist(α/2, H₁), and proves D((3+ω)Λ) ≥ √(7/3) λ₁(Λ)."
     - source: "arXiv:2609.20436v1, Proposition 4.3 (prop:eisup)"
       lean: "UpperBoundsChromaticNumbers.prop_eisenstein_upper"
       module: "Challenge"
@@ -421,22 +430,22 @@ alignment:
       lean: "UpperBoundsChromaticNumbers.cor_exact_widths_D4_E6Dual_E8"
       module: "Challenge"
       status: "proved"
-      note: "Proves ρ = √2, exact width √(7/6), index 7^(n/2), and χ(ℝⁿ, [1, ℓ]) ≤ 7^(n/2) for ℓ < √(7/6) for D₄, E₆*, and E₈ directly in Lean."
+      note: "Proves ρ = √2, exact width √(7/6), index 7^(n/2), and χ(ℝⁿ, [1, ℓ]) ≤ 7^(n/2) for 1 ≤ ℓ < √(7/6) for D₄, E₆*, and E₈ directly in Lean."
     - source: "arXiv:2609.20436v1, Corollary 4.5 (cor:widths), Leech lattice Λ₂₄ and Coxeter–Todd lattice K₁₂ cases"
       lean: "none"
       module: "none"
       status: "not formalized"
       note: "Left out at Gate 1: Mathlib lacks Λ₂₄ and K₁₂ and their covering radii."
-    - source: "arXiv:2609.20436v1, Section 4 after Corollary 4.5 (necessity and sufficiency of ρ ≤ √(7/3); the identity turns the horizontal floors D_min = √7 of Theorems 3.3 and 3.4 into theorems)"
+    - source: "arXiv:2609.20436v1, Section 4 after Corollary 4.5 (necessity and sufficiency of ρ ≤ √(7/3); the identity turns the horizontal floors D_min = √7 of Theorems 3.3 and 3.4 into theorems; and, from the opening of the section, |3+ω|² = 7)"
       lean: "none"
       module: "none"
       status: "not formalized"
-      note: "The first is not stated as a separate declaration; it follows directly from the width formula d(Λ, (3+ω)Λ) = √(7/3) / ρ(Λ) in thm_eisenstein_identity. The floors D_min = √7 belong to the laminated constructions of Theorems 3.3 and 3.4, which are not formalized."
+      note: "The first is not stated as a separate declaration; it follows directly from the width formula d(Λ, (3+ω)Λ) = √(7/3) / ρ(Λ) in thm_eisenstein_identity. The floors D_min = √7 belong to the laminated constructions of Theorems 3.3 and 3.4, which are not formalized. The norm |3+ω|² = 7 is not stated as a declaration of its own."
     - source: "arXiv:2609.20436v1, Proposition 4.6 (prop:product)"
       lean: "UpperBoundsChromaticNumbers.prop_product_rule"
       module: "Challenge"
       status: "proved"
-      note: "Proves that (∑ dᵢ⁻²)⁻¹/² is the maximum width over positive rescalings tᵢ of the blocks; that it is attained exactly when the rescaled cells satisfy (tᵢ · diam V₀(Λᵢ))² = c / dᵢ² for a common c > 0 (the paper's diam² V₀(Λᵢ) ∝ dᵢ⁻², read for the blocks after rescaling; Λᵢ here are the input blocks); that an optimal rescaling exists; and the resulting interval chromatic bound."
+      note: "For positive block widths dᵢ, proves that (∑ dᵢ⁻²)⁻¹/² is the maximum width over positive rescalings tᵢ of the blocks; that it is attained exactly when the rescaled cells satisfy (tᵢ · diam V₀(Λᵢ))² = c / dᵢ² for a common c > 0 (the paper's diam² V₀(Λᵢ) ∝ dᵢ⁻², read for the blocks after rescaling; Λᵢ here are the input blocks); that an optimal rescaling exists; and the resulting interval chromatic bound."
     - source: "arXiv:2609.20436v1, Theorem 1.1 / Table 1 (n = 10) and Theorem 4.7 (thm:45619), ℝ¹⁰ case"
       lean: "UpperBoundsChromaticNumbers.thm_dim10_45619"
       module: "Challenge"
@@ -457,6 +466,11 @@ alignment:
       module: "none"
       status: "not formalized"
       note: "Left out at Gate 1: rests on the Leech lattice Λ₂₄ having Eisenstein structure and ρ(Λ₂₄) = √2."
+    - source: "arXiv:2609.20436v1, Section 1 (the product rule leaves room for a planar block with 19 colors), with its data in the proof of Theorem 4.7: Λ₂ = ℤ[ω], Γ₂ = (5+2ω)ℤ[ω] of index 19, d₂² = 31/4"
+      lean: "UpperBoundsChromaticNumbers.a2_five_add_two_omega_params"
+      module: "UpperBoundsChromaticNumbers.Lemmas.ProductRule"
+      status: "proved"
+      note: "A private supporting lemma, not among the compared theorems. For the lattice of Eisenstein integers written in real coordinates (the private definition A2Lattice), it proves that (5+2ω)Λ₂ is a full-rank sublattice of index 19 and width √31/2. That the two blocks fit the budget (6/7 + 4/31 < 1) is shown inside the proof of thm_dim10_45619 and is not a declaration. That 19 is the first planar index of sufficient width, which the paper gives numerically, is not proved."
     - source: "arXiv:2609.20436v1, Section 4 prose remark after Corollary 4.8 (three colors in the last block fail: d = 2 and 6/7 + 1/4 > 1; the budget 1/7 left by E₈/2401 requires a last block of width d ≥ √7)"
       lean: "none"
       module: "none"
@@ -481,16 +495,16 @@ alignment:
       lean: "UpperBoundsChromaticNumbers.lem_radial_witness"
       module: "Challenge"
       status: "adapted"
-      note: "States the hypothesis v ∈ Λ, which the printed Lemma 5.3 omits and its proof uses; without it the printed statement fails (Λ = ℤ, e = 1, v = 9/4, s = 1/4). Under it, proves s v ∈ V₀ and D(v) ≤ (1 - 2s) √N, for real s ∈ (0, 1/2) and a positive natural e (divergence 11)."
+      note: "States the hypothesis v ∈ Λ, which the printed Lemma 5.3 omits and its proof uses; without it the printed statement fails (Λ = ℤ, e = 1, v = 9/4, s = 1/4). Under the paper's integrality and shell hypotheses, with v ∈ Λ, N = ‖v‖², real s ∈ (0, 1/2) and a positive natural denominator e, proves s v ∈ V₀ and D(v) ≤ (1 - 2s) √N (divergence 11). Membership alone is not enough: for Λ = ℤ, e = 1, v = 3, s = 1/4 the point s v lies outside V₀, and the shell hypothesis rules that case out."
     - source: "arXiv:2609.20436v1, Theorem 5.4 (thm:e8)"
       lean: "UpperBoundsChromaticNumbers.thm_e8_floor"
       module: "Challenge"
       status: "conditional"
       note: "Conditional on explicit hypothesis hBlichfeldt asserting Blichfeldt's theorem γ₈ ≤ 2 (minNorm Γ ^ 8 ≤ 2^4 * covolume Γ for every full-rank 8D lattice Γ) and adapted to 1 ≤ coloringWidth E8Lattice Γ for the lower bound; proves [E₈ : Γ] ≥ 2401 and proves existence of a sublattice of index 2401 with strict width > 1 (explicitly realized by (3+ω)E₈ in cor_exact_widths_D4_E6Dual_E8)."
-    - source: "arXiv:2609.20436v1, Section 5 prose claims after Theorem 5.4 (index floors 15 on bcc, 305 on E₆*, and 5,688,009,064 on Λ₂₄)"
+    - source: "arXiv:2609.20436v1, Section 5 prose claims after Theorem 5.4 (Coulson's general bound gives only 511 for E₈; index floors 15 on bcc, 305 on E₆*, and 5,688,009,064 on Λ₂₄)"
       lean: "none"
       module: "none"
       status: "not formalized"
-      note: "Left out at Gate 1: relies on Hermite constants γ₃, γ₆, γ₂₄ and the Leech lattice Λ₂₄."
+      note: "Left out at Gate 1: relies on Hermite constants γ₃, γ₆, γ₂₄ and the Leech lattice Λ₂₄. The value 511 specializes a cited bound and is not stated."
 
 acknowledgements: "Built with Lean 4, Mathlib, and palomar-agent-template; mathematical results are due to Leonid L. Ivanov and Nadezhda V. Glushkova (arXiv:2609.20436v1)."

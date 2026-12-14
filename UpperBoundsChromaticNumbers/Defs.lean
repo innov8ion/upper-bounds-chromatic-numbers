@@ -88,7 +88,8 @@ points of the same color lie at Euclidean distance in `[1, ℓ]`. -/
   Metric.infDist z hexCell
 
 /-- A full-rank lattice `Λ ⊂ ℝⁿ` equipped with an orthogonal linear isometry `ω` satisfying
-`ω² + ω + I = 0` (order `3` with no nonzero fixed vectors) and preserving `Λ`. -/
+`ω² + ω + I = 0` (so `ω³ = I` with no nonzero fixed vectors, hence of order `3` in positive
+dimension) and preserving `Λ`. -/
 @[expose] def IsEisensteinLattice {n : ℕ}
     (Λ : AddSubgroup (EuclideanSpace ℝ (Fin n)))
     (ω : EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n)) : Prop :=
