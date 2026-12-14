@@ -1,8 +1,8 @@
 {
-  "challenge_sha256": "879dfc70c051f5644f7fc0a84429c13f996ac5b691900499999021f3fbc5baea",
+  "challenge_sha256": "e65d6a8451b587e6b272b00315027fb49e5c6640ada433b40ca78ca010acdc75",
   "comparator_sha256": "204a10a345b2f6bebb257e565f55540693660b84edcda3a16fded6cc13f3e13c",
-  "auditor": "Claude Fable 5.2",
+  "auditor": "GPT-6 (Codex)",
   "drafter": "Gemini 4 Neon (High)",
   "same_model_audit": false,
-  "recorded_utc": "2026-12-11T15:22:13Z"
+  "recorded_utc": "2026-12-14T03:42:53Z"
 }

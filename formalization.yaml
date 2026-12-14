@@ -150,9 +150,9 @@ automation:
       models: ["Claude Fable 5.2"]
       framework: "Claude Code"
       tool_setup: "Claude Code desktop session with the repository's local verification scripts"
-      prompting_notes: "Corrections to descriptive wording and the results table only (README.md, formalization.yaml, .zenodo.json, and comments in UpperBoundsChromaticNumbers/Basic.lean, UpperBoundsChromaticNumbers/Defs.lean and five modules under Lemmas/); no statement or proof was changed"
+      prompting_notes: "Corrections to descriptive wording and the results table only (README.md, formalization.yaml, .zenodo.json, and comments in UpperBoundsChromaticNumbers/Basic.lean, UpperBoundsChromaticNumbers/Defs.lean and five modules under Lemmas/, and two doc comments in Challenge.lean); no statement or proof was changed"
   spend_usd: "subscription-based"
-  notes: "Human owner directed scope, Gate 1 decisions, and verification; Antigravity agent authored statements, independent certificate generators, and Lean proofs. Claude Fable 5.2 in Claude Code later corrected descriptive wording and the results table in the README, the metadata, and comments in seven modules, changing no statement or proof."
+  notes: "Human owner directed scope, Gate 1 decisions, and verification; Antigravity agent authored statements, independent certificate generators, and Lean proofs. Claude Fable 5.2 in Claude Code later corrected descriptive wording and the results table in the README, the metadata, comments in seven modules and two doc comments in Challenge.lean, changing no statement or proof."
 
 fidelity:
   divergences: >-
@@ -285,7 +285,14 @@ review:
     named the lattice of the columns of a matrix where the theorem is about its rows; and three
     notes of the table left out conditions their statements have. These are corrected. It asked
     for no change of a row's status and found no fault in the eight supporting declarations the
-    table then named. No review has run since. Not human peer review.
+    table then named. The doc comments of thm_eisenstein_identity and thm_e8_floor in
+    Challenge.lean were then reworded to give the restriction to α ≠ 0 and the condition of width
+    at least 1; no statement changed. A statement audit of the whole changed file by GPT-6 (Codex)
+    returned PASS on the statements with no blocking issue, and the pin is of that file. It listed
+    three doc comments (those of prop_width_criterion, thm_eisenstein_identity and lem_inradius)
+    that give a formula without the full-rank and positive-dimension hypotheses of their
+    statements; these are unchanged. The record has had no audit since its last corrections. Not
+    human peer review.
 
 alignment:
   namespace: "UpperBoundsChromaticNumbers"

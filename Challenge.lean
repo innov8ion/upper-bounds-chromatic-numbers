@@ -198,7 +198,7 @@ theorem prop_eisenstein_upper {n : ℕ} (hn : 0 < n)
     (∀ a b : ℤ, Metric.infDist ((1 / 2 : ℝ) • eisensteinMul ω a b w) (voronoiCell Λ) =
       ‖w‖ * hexDist (((a : ℂ) + (b : ℂ) * omegaC) / 2)) := by sorry
 
-/-- Theorem 4.4 (Eisenstein identity) and index formula `[Λ : α Λ] = |α|ⁿ`. -/
+/-- Theorem 4.4 (Eisenstein identity) and index formula `[Λ : α Λ] = |α|ⁿ`, for `α ≠ 0`. -/
 theorem thm_eisenstein_identity {n : ℕ} (hn : 0 < n)
     (Λ : AddSubgroup (EuclideanSpace ℝ (Fin n)))
     (ω : EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n))
@@ -286,7 +286,9 @@ theorem lem_radial_witness {n : ℕ} (hn : 0 < n)
       s * ((⌊(e : ℝ) * Real.sqrt (N * ‖u‖ ^ 2)⌋ : ℤ) : ℝ) / (e : ℝ) ≤ ‖u‖ ^ 2 / 2) :
     s • v ∈ voronoiCell Λ ∧ cellDist Λ v ≤ (1 - 2 * s) * Real.sqrt N := by sorry
 
-/-- Theorem 5.4 (`2401` is unimprovable on `E₈`), conditional on Blichfeldt's theorem `γ₈ ≤ 2`. -/
+/-- Theorem 5.4, for full-rank sublattices `Γ ≤ E₈` of width at least `1`: their index is at
+least `2401`, and some sublattice of index `2401` has width above `1`. Conditional on
+Blichfeldt's theorem `γ₈ ≤ 2`. -/
 theorem thm_e8_floor
     (hBlichfeldt : ∀ Γ : AddSubgroup (EuclideanSpace ℝ (Fin 8)),
       IsFullLattice 8 Γ → minNorm Γ ^ 8 ≤ (2 : ℝ) ^ 4 * ZLattice.covolume Γ.toIntSubmodule) :
