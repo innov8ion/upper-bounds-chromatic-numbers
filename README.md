@@ -4,6 +4,12 @@ A Lean 4 / Mathlib formalization of **Leonid L. Ivanov** and **Nadezhda V. Glush
 *New upper bounds for the chromatic numbers of Euclidean spaces*,
 [arXiv:2609.20436v1](https://arxiv.org/abs/2609.20436v1) (`math.CO`).
 
+- Palomar Registry: [PALOMAR-2026-12-14-000075](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000075)
+- Zenodo archive: [10.5281/zenodo.25215749](https://doi.org/10.5281/zenodo.25215749) (all versions)
+
+The entry names the commit that was registered. Descriptions and doc comments were corrected here
+after it, with no change to a statement or a proof.
+
 ## What the Paper Proves
 
 Ivanov and Glushkova establish new upper bounds on the chromatic numbers $\chi(\mathbb{R}^n)$ and
